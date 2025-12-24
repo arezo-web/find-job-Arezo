@@ -1,0 +1,1008 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employers - JobPortal</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #4a6cf7;
+      --primary-light: #eef1ff;
+      --secondary-color: #6c757d;
+      --accent-color: #20c997;
+      --dark-color: #1e1e2d;
+      --light-color: #f8f9fa;
+      --border-radius: 8px;
+      --box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+      --transition: all 0.3s ease;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #333;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+      background-color: #f9f9f9;
+    }
+    
+    /* Navbar Styling */
+    .navbar {
+      background-color: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+      padding: 15px 0;
+      transition: var(--transition);
+    }
+    
+    .navbar.scrolled {
+      padding: 10px 0;
+      background-color: rgba(255, 255, 255, 0.98) !important;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: var(--primary-color) !important;
+    }
+    
+    .navbar-brand span {
+      color: var(--accent-color);
+    }
+    
+    .navbar-nav .nav-link {
+      color: var(--dark-color) !important;
+      font-weight: 500;
+      margin: 0 8px;
+      padding: 8px 16px !important;
+      border-radius: var(--border-radius);
+      transition: var(--transition);
+    }
+    
+    .navbar-nav .nav-link:hover,
+    .navbar-nav .nav-link.active {
+      background-color: var(--primary-light);
+      color: var(--primary-color) !important;
+    }
+    
+    .dropdown-menu {
+      border: none;
+      box-shadow: var(--box-shadow);
+      border-radius: var(--border-radius);
+      padding: 10px 0;
+      margin-top: 10px;
+    }
+    
+    .dropdown-item {
+      padding: 10px 20px;
+      transition: var(--transition);
+    }
+    
+    .dropdown-item:hover {
+      background-color: var(--primary-light);
+      color: var(--primary-color);
+    }
+    
+    /* Page Header */
+    .page-header {
+      background: linear-gradient(135deg, rgba(74, 108, 247, 0.9) 0%, rgba(32, 201, 151, 0.85) 100%);
+      color: white;
+      padding: 120px 0 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .page-header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=2070') center/cover no-repeat;
+      opacity: 0.15;
+      z-index: 1;
+    }
+    
+    .page-header-content {
+      position: relative;
+      z-index: 2;
+    }
+    
+    .page-title {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+      animation: fadeInDown 1s;
+    }
+    
+    .page-subtitle {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      max-width: 700px;
+      margin: 0 auto;
+      animation: fadeInUp 1.2s;
+    }
+    
+    /* Features Section */
+    .features-section {
+      padding: 80px 0;
+      background-color: white;
+    }
+    
+    .feature-card {
+      text-align: center;
+      padding: 40px 30px;
+      border-radius: var(--border-radius);
+      transition: var(--transition);
+      height: 100%;
+      background-color: var(--light-color);
+      border: 1px solid transparent;
+    }
+    
+    .feature-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--box-shadow);
+      border-color: var(--primary-light);
+    }
+    
+    .feature-icon {
+      width: 80px;
+      height: 80px;
+      line-height: 80px;
+      background-color: var(--primary-light);
+      color: var(--primary-color);
+      border-radius: 50%;
+      font-size: 32px;
+      margin: 0 auto 25px;
+      transition: var(--transition);
+    }
+    
+    .feature-card:hover .feature-icon {
+      background-color: var(--primary-color);
+      color: white;
+    }
+    
+    .feature-title {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 15px;
+      color: var(--dark-color);
+    }
+    
+    /* How It Works */
+    .how-it-works-section {
+      padding: 80px 0;
+      background-color: var(--primary-light);
+    }
+    
+    .step-card {
+      background-color: white;
+      padding: 40px 30px;
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      text-align: center;
+      position: relative;
+      height: 100%;
+    }
+    
+    .step-number {
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 50px;
+      height: 50px;
+      line-height: 50px;
+      background-color: var(--primary-color);
+      color: white;
+      border-radius: 50%;
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+    
+    /* Testimonials */
+    .testimonials-section {
+      padding: 80px 0;
+      background-color: white;
+    }
+    
+    .testimonial-card-employer {
+      background-color: var(--light-color);
+      padding: 30px;
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      position: relative;
+      margin-top: 50px;
+    }
+    
+    .testimonial-card-employer::before {
+      content: "\201C";
+      font-size: 5rem;
+      color: var(--primary-color);
+      opacity: 0.1;
+      position: absolute;
+      top: -20px;
+      left: 20px;
+    }
+    
+    .employer-logo {
+      width: 70px;
+      height: 70px;
+      border-radius: 8px;
+      object-fit: cover;
+      margin-right: 20px;
+      border: 3px solid var(--primary-color);
+    }
+    
+    /* Pricing Section */
+    .pricing-section {
+      padding: 80px 0;
+      background-color: var(--primary-light);
+    }
+    
+    .pricing-card {
+      background-color: white;
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      overflow: hidden;
+      transition: var(--transition);
+      position: relative;
+      height: 100%;
+    }
+    
+    .pricing-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    }
+    
+    .pricing-header {
+      padding: 30px;
+      text-align: center;
+      background-color: var(--primary-light);
+    }
+    
+    .pricing-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--dark-color);
+      margin-bottom: 10px;
+    }
+    
+    .pricing-price {
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--primary-color);
+      margin-bottom: 5px;
+    }
+    
+    .pricing-period {
+      color: var(--secondary-color);
+    }
+    
+    .pricing-features {
+      padding: 30px;
+    }
+    
+    .pricing-features ul {
+      list-style: none;
+      padding-left: 0;
+    }
+    
+    .pricing-features li {
+      padding: 10px 0;
+      border-bottom: 1px solid #eee;
+      display: flex;
+      align-items: center;
+    }
+    
+    .pricing-features li:last-child {
+      border-bottom: none;
+    }
+    
+    .feature-check {
+      color: var(--accent-color);
+      margin-right: 10px;
+      font-size: 1.2rem;
+    }
+    
+    /* CTA Section */
+    .cta-section {
+      padding: 80px 0;
+      background: linear-gradient(135deg, rgba(74, 108, 247, 0.9) 0%, rgba(32, 201, 151, 0.85) 100%);
+      color: white;
+      text-align: center;
+    }
+    
+    .cta-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    
+    /* Stats */
+    .stats-section {
+      padding: 60px 0;
+      background-color: white;
+    }
+    
+    .stat-item-employer {
+      text-align: center;
+      padding: 30px 20px;
+      border-radius: var(--border-radius);
+      transition: var(--transition);
+    }
+    
+    .stat-item-employer:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--box-shadow);
+      background-color: var(--primary-light);
+    }
+    
+    .stat-number-employer {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--primary-color);
+      margin-bottom: 5px;
+    }
+    
+    /* Footer */
+    .footer {
+      background-color: var(--dark-color);
+      color: #aaa;
+      padding: 70px 0 20px;
+    }
+    
+    .footer h5 {
+      color: white;
+      margin-bottom: 25px;
+      font-size: 1.2rem;
+    }
+    
+    .footer-links {
+      list-style: none;
+      padding-left: 0;
+    }
+    
+    .footer-links li {
+      margin-bottom: 12px;
+    }
+    
+    .footer-links a {
+      color: #aaa;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    
+    .footer-links a:hover {
+      color: white;
+      padding-left: 5px;
+    }
+    
+    .social-icons a {
+      display: inline-block;
+      width: 40px;
+      height: 40px;
+      line-height: 40px;
+      text-align: center;
+      background-color: rgba(255, 255, 255, 0.1);
+      color: white;
+      border-radius: 50%;
+      margin-right: 10px;
+      transition: var(--transition);
+    }
+    
+    .social-icons a:hover {
+      background-color: var(--primary-color);
+      transform: translateY(-5px);
+    }
+    
+    .copyright {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 20px;
+      margin-top: 50px;
+      text-align: center;
+      color: #888;
+    }
+    
+    /* Animations */
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: opacity 0.8s, transform 0.8s;
+    }
+    
+    .animate-on-scroll.animated {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    /* Responsive */
+    @media (max-width: 992px) {
+      .page-title {
+        font-size: 2.5rem;
+      }
+      
+      .navbar-nav {
+        text-align: center;
+        padding-top: 20px;
+      }
+      
+      .dropdown-menu {
+        text-align: center;
+      }
+      
+      .cta-title {
+        font-size: 2rem;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .page-title {
+        font-size: 2rem;
+      }
+      
+      .page-subtitle {
+        font-size: 1.1rem;
+      }
+      
+      .pricing-price {
+        font-size: 2.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar (یکسان با صفحات دیگر) -->
+  <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Job<span>Portal</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="find-job.html">Find Job</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="employers.html">Employers</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="candidates.html">Candidates</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="blog.html">Blog</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Pages</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="about.html">About</a></li>
+              <li><a class="dropdown-item" href="pricing.html">Pricing</a></li>
+              <li><a class="dropdown-item" href="faq.html">FAQ</a></li>
+              <li><a class="dropdown-item" href="terms.html">Terms</a></li>
+              <li><a class="dropdown-item" href="contact.html">Contact</a></li>
+            </ul>
+          </li>
+          <li class="nav-item ms-lg-3">
+            <a class="btn btn-primary" href="login.html">Login</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="container">
+      <div class="page-header-content">
+        <h1 class="page-title">Hire Top Talent Faster</h1>
+        <p class="page-subtitle">Join thousands of companies who use JobPortal to find, attract, and hire the best candidates. Post jobs, manage applicants, and build your dream team.</p>
+        <div class="mt-4">
+          <a href="#post-job" class="btn btn-light btn-lg px-4 me-3">Post a Job</a>
+          <a href="#pricing" class="btn btn-outline-light btn-lg px-4">View Pricing</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Employer Stats -->
+  <section class="stats-section">
+    <div class="container">
+      <div class="row text-center">
+        <div class="col-md-3 col-sm-6 mb-4 mb-md-0">
+          <div class="stat-item-employer animate-on-scroll">
+            <div class="stat-number-employer">500+</div>
+            <p class="text-muted">Companies Trust Us</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6 mb-4 mb-md-0">
+          <div class="stat-item-employer animate-on-scroll">
+            <div class="stat-number-employer">15K+</div>
+            <p class="text-muted">Jobs Posted</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6 mb-4 mb-md-0">
+          <div class="stat-item-employer animate-on-scroll">
+            <div class="stat-number-employer">3.2K</div>
+            <p class="text-muted">Successful Hires</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <div class="stat-item-employer animate-on-scroll">
+            <div class="stat-number-employer">94%</div>
+            <p class="text-muted">Satisfaction Rate</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features for Employers -->
+  <section class="features-section">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-lg-8 mx-auto text-center">
+          <h2 class="mb-3">Why Employers Choose JobPortal</h2>
+          <p class="text-muted">Powerful tools and features designed to simplify your hiring process</p>
+        </div>
+      </div>
+      
+      <div class="row">
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="feature-card animate-on-scroll">
+            <div class="feature-icon">
+              <i class="fas fa-bullhorn"></i>
+            </div>
+            <h3 class="feature-title">Reach Quality Candidates</h3>
+            <p class="text-muted">Your job postings reach thousands of qualified, active job seekers across all industries and experience levels.</p>
+          </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="feature-card animate-on-scroll">
+            <div class="feature-icon">
+              <i class="fas fa-filter"></i>
+            </div>
+            <h3 class="feature-title">Smart Candidate Filtering</h3>
+            <p class="text-muted">Our AI-powered filters help you quickly identify the most suitable candidates based on skills, experience, and qualifications.</p>
+          </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="feature-card animate-on-scroll">
+            <div class="feature-icon">
+              <i class="fas fa-tachometer-alt"></i>
+            </div>
+            <h3 class="feature-title">Streamlined Hiring Process</h3>
+            <p class="text-muted">Manage applications, schedule interviews, and communicate with candidates all from one intuitive dashboard.</p>
+          </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="feature-card animate-on-scroll">
+            <div class="feature-icon">
+              <i class="fas fa-chart-line"></i>
+            </div>
+            <h3 class="feature-title">Analytics & Insights</h3>
+            <p class="text-muted">Track your hiring metrics with detailed analytics on applicant sources, time-to-hire, and cost-per-hire.</p>
+          </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="feature-card animate-on-scroll">
+            <div class="feature-icon">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <h3 class="feature-title">Brand Building</h3>
+            <p class="text-muted">Showcase your company culture, values, and benefits to attract candidates who align with your organization.</p>
+          </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="feature-card animate-on-scroll">
+            <div class="feature-icon">
+              <i class="fas fa-headset"></i>
+            </div>
+            <h3 class="feature-title">Dedicated Support</h3>
+            <p class="text-muted">Get personalized assistance from our hiring experts to optimize your job posts and improve your hiring results.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works for Employers -->
+  <section class="how-it-works-section">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-lg-8 mx-auto text-center">
+          <h2 class="mb-3">How It Works for Employers</h2>
+          <p class="text-muted">Hiring top talent has never been easier. Follow these simple steps to get started.</p>
+        </div>
+      </div>
+      
+      <div class="row">
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="step-card animate-on-scroll">
+            <div class="step-number">1</div>
+            <h4 class="mb-3">Create Company Profile</h4>
+            <p class="text-muted">Set up your company profile to showcase your brand, culture, and values to attract the right candidates.</p>
+          </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="step-card animate-on-scroll">
+            <div class="step-number">2</div>
+            <h4 class="mb-3">Post Your Job</h4>
+            <p class="text-muted">Create compelling job descriptions with our templates and post your openings in minutes.</p>
+          </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="step-card animate-on-scroll">
+            <div class="step-number">3</div>
+            <h4 class="mb-3">Review Applications</h4>
+            <p class="text-muted">Use our smart filters to review applications, shortlist candidates, and schedule interviews.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Employer Testimonials -->
+  <section class="testimonials-section">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-lg-8 mx-auto text-center">
+          <h2 class="mb-3">What Employers Say</h2>
+          <p class="text-muted">Hear from companies who found their perfect hires through JobPortal</p>
+        </div>
+      </div>
+      
+      <div class="row">
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="testimonial-card-employer animate-on-scroll">
+            <p class="mb-4">"We hired three senior developers in just two weeks using JobPortal. The quality of candidates was exceptional and the platform made the entire hiring process seamless."</p>
+            <div class="d-flex align-items-center">
+              <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?q=80&w=2025" class="employer-logo" alt="Company">
+              <div>
+                <h5 class="mb-1">TechVision Inc.</h5>
+                <p class="text-muted mb-0">Sarah Johnson, HR Director</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="testimonial-card-employer animate-on-scroll">
+            <p class="mb-4">"As a startup, we needed to move fast. JobPortal helped us find talented candidates quickly and at a fraction of the cost of traditional recruitment agencies."</p>
+            <div class="d-flex align-items-center">
+              <img src="https://images.unsplash.com/photo-1612835362596-4d0f0d0b5a2f?q=80&w=1974" class="employer-logo" alt="Company">
+              <div>
+                <h5 class="mb-1">StartupXYZ</h5>
+                <p class="text-muted mb-0">Michael Chen, CEO</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="testimonial-card-employer animate-on-scroll">
+            <p class="mb-4">"The analytics dashboard gave us valuable insights into our hiring funnel. We reduced our time-to-hire by 40% after implementing JobPortal's recommendations."</p>
+            <div class="d-flex align-items-center">
+              <img src="https://images.unsplash.com/photo-1551836026-d5c2c5af78e4?q=80&w=2070" class="employer-logo" alt="Company">
+              <div>
+                <h5 class="mb-1">Global Finance Corp</h5>
+                <p class="text-muted mb-0">Emily Rodriguez, Talent Acquisition Manager</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section id="pricing" class="pricing-section">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-lg-8 mx-auto text-center">
+          <h2 class="mb-3">Flexible Pricing Plans</h2>
+          <p class="text-muted">Choose the plan that fits your hiring needs. No long-term contracts, cancel anytime.</p>
+        </div>
+      </div>
+      
+      <div class="row">
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="pricing-card animate-on-scroll">
+            <div class="pricing-header">
+              <h3 class="pricing-title">Starter</h3>
+              <div class="pricing-price">$99</div>
+              <div class="pricing-period">per month</div>
+            </div>
+            <div class="pricing-features">
+              <ul>
+                <li><i class="fas fa-check feature-check"></i> 3 Job Postings</li>
+                <li><i class="fas fa-check feature-check"></i> 50 Candidate Applications</li>
+                <li><i class="fas fa-check feature-check"></i> Basic Candidate Search</li>
+                <li><i class="fas fa-check feature-check"></i> Email Support</li>
+                <li><i class="fas fa-times text-muted me-2"></i> <span class="text-muted">Advanced Analytics</span></li>
+                <li><i class="fas fa-times text-muted me-2"></i> <span class="text-muted">Priority Support</span></li>
+              </ul>
+              <a href="register.html" class="btn btn-outline-primary w-100 mt-3">Get Started</a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="pricing-card animate-on-scroll">
+            <div class="pricing-header">
+              <div class="badge bg-warning text-dark position-absolute" style="top: 20px; right: 20px;">Most Popular</div>
+              <h3 class="pricing-title">Professional</h3>
+              <div class="pricing-price">$249</div>
+              <div class="pricing-period">per month</div>
+            </div>
+            <div class="pricing-features">
+              <ul>
+                <li><i class="fas fa-check feature-check"></i> 10 Job Postings</li>
+                <li><i class="fas fa-check feature-check"></i> 200 Candidate Applications</li>
+                <li><i class="fas fa-check feature-check"></i> Advanced Candidate Search</li>
+                <li><i class="fas fa-check feature-check"></i> Priority Email Support</li>
+                <li><i class="fas fa-check feature-check"></i> Basic Analytics Dashboard</li>
+                <li><i class="fas fa-times text-muted me-2"></i> <span class="text-muted">Dedicated Account Manager</span></li>
+              </ul>
+              <a href="register.html" class="btn btn-primary w-100 mt-3">Get Started</a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="pricing-card animate-on-scroll">
+            <div class="pricing-header">
+              <h3 class="pricing-title">Enterprise</h3>
+              <div class="pricing-price">$499</div>
+              <div class="pricing-period">per month</div>
+            </div>
+            <div class="pricing-features">
+              <ul>
+                <li><i class="fas fa-check feature-check"></i> Unlimited Job Postings</li>
+                <li><i class="fas fa-check feature-check"></i> Unlimited Applications</li>
+                <li><i class="fas fa-check feature-check"></i> AI-Powered Candidate Matching</li>
+                <li><i class="fas fa-check feature-check"></i> 24/7 Phone & Email Support</li>
+                <li><i class="fas fa-check feature-check"></i> Advanced Analytics & Reporting</li>
+                <li><i class="fas fa-check feature-check"></i> Dedicated Account Manager</li>
+              </ul>
+              <a href="contact.html" class="btn btn-outline-primary w-100 mt-3">Contact Sales</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Post Job CTA -->
+  <section id="post-job" class="cta-section">
+    <div class="container">
+      <h2 class="cta-title">Ready to Find Your Next Hire?</h2>
+      <p class="mb-4">Join thousands of successful companies who trust JobPortal for their hiring needs.</p>
+      <div class="d-flex flex-wrap justify-content-center gap-3">
+        <a href="register.html" class="btn btn-light btn-lg px-5">Post a Job for Free</a>
+        <a href="contact.html" class="btn btn-outline-light btn-lg px-5">Schedule a Demo</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 col-md-6 mb-5">
+          <h5>JobPortal</h5>
+          <p class="mt-3">Connecting talented professionals with top employers worldwide. Find your perfect job match today.</p>
+          <div class="social-icons mt-4">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        
+        <div class="col-lg-2 col-md-6 mb-5">
+          <h5>Quick Links</h5>
+          <ul class="footer-links mt-3">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="find-job.html">Find Job</a></li>
+            <li><a href="employers.html">Employers</a></li>
+            <li><a href="candidates.html">Candidates</a></li>
+            <li><a href="blog.html">Blog</a></li>
+          </ul>
+        </div>
+        
+        <div class="col-lg-3 col-md-6 mb-5">
+          <h5>Resources</h5>
+          <ul class="footer-links mt-3">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+        
+        <div class="col-lg-3 col-md-6 mb-5">
+          <h5>Contact Us</h5>
+          <ul class="footer-links mt-3">
+            <li><i class="fas fa-map-marker-alt me-2"></i> 123 Business Ave, Suite 100</li>
+            <li><i class="fas fa-phone me-2"></i> +1 (555) 123-4567</li>
+            <li><i class="fas fa-envelope me-2"></i> info@jobportal.com</li>
+          </ul>
+          <div class="mt-4">
+            <h6>Subscribe to Newsletter</h6>
+            <div class="input-group mt-2">
+              <input type="email" class="form-control bg-dark border-dark" placeholder="Your email">
+              <button class="btn btn-primary" type="button">Subscribe</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="copyright">
+        <p>&copy; 2025 JobPortal. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Navbar scroll effect (یکسان با صفحات دیگر)
+    const navbar = document.querySelector('.navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Animate on scroll
+    const animateOnScroll = () => {
+      const elements = document.querySelectorAll('.animate-on-scroll');
+      
+      elements.forEach(element => {
+        const elementPosition = element.getBoundingClientRect().top;
+        const screenPosition = window.innerHeight / 1.2;
+        
+        if (elementPosition < screenPosition) {
+          element.classList.add('animated');
+        }
+      });
+    };
+    
+    window.addEventListener('scroll', animateOnScroll);
+    window.addEventListener('load', animateOnScroll);
+
+    // Pricing plan selection
+    document.addEventListener('DOMContentLoaded', function() {
+      const pricingCards = document.querySelectorAll('.pricing-card');
+      const getStartedButtons = document.querySelectorAll('.pricing-card .btn');
+      
+      // Add click effect to pricing cards
+      pricingCards.forEach(card => {
+        card.addEventListener('click', function() {
+          pricingCards.forEach(c => c.classList.remove('selected'));
+          this.classList.add('selected');
+        });
+      });
+      
+      // Handle get started button clicks
+      getStartedButtons.forEach(button => {
+        button.addEventListener('click', function(e) {
+          e.stopPropagation();
+          const plan = this.closest('.pricing-card').querySelector('.pricing-title').textContent;
+          showToast(`Redirecting to registration for ${plan} plan...`);
+          
+          // In a real application, this would redirect to registration with plan selection
+          setTimeout(() => {
+            // window.location.href = 'register.html?plan=' + encodeURIComponent(plan);
+          }, 1000);
+        });
+      });
+    });
+    
+    // Toast notification function
+    function showToast(message) {
+      // Create toast element
+      const toast = document.createElement('div');
+      toast.className = 'toast-notification';
+      toast.innerHTML = `
+        <div class="toast-content">
+          <i class="fas fa-check-circle me-2"></i>
+          <span>${message}</span>
+        </div>
+      `;
+      
+      // Add styles
+      toast.style.position = 'fixed';
+      toast.style.bottom = '20px';
+      toast.style.right = '20px';
+      toast.style.backgroundColor = 'var(--primary-color)';
+      toast.style.color = 'white';
+      toast.style.padding = '15px 20px';
+      toast.style.borderRadius = 'var(--border-radius)';
+      toast.style.boxShadow = 'var(--box-shadow)';
+      toast.style.zIndex = '9999';
+      toast.style.transition = 'all 0.3s ease';
+      toast.style.transform = 'translateY(100px)';
+      toast.style.opacity = '0';
+      
+      // Add to body
+      document.body.appendChild(toast);
+      
+      // Animate in
+      setTimeout(() => {
+        toast.style.transform = 'translateY(0)';
+        toast.style.opacity = '1';
+      }, 10);
+      
+      // Remove after 3 seconds
+      setTimeout(() => {
+        toast.style.transform = 'translateY(100px)';
+        toast.style.opacity = '0';
+        setTimeout(() => {
+          document.body.removeChild(toast);
+        }, 300);
+      }, 3000);
+    }
+    
+    // Dropdown hover effect (یکسان با صفحات دیگر)
+    const dropdowns = document.querySelectorAll('.dropdown');
+    dropdowns.forEach(dropdown => {
+      dropdown.addEventListener('mouseenter', () => {
+        dropdown.querySelector('.dropdown-toggle').classList.add('show');
+        dropdown.querySelector('.dropdown-menu').classList.add('show');
+      });
+      
+      dropdown.addEventListener('mouseleave', () => {
+        dropdown.querySelector('.dropdown-toggle').classList.remove('show');
+        dropdown.querySelector('.dropdown-menu').classList.remove('show');
+      });
+    });
+  </script>
+</body>
+</html>

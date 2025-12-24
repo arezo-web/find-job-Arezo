@@ -1,0 +1,1292 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing - JobPortal</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #4a6cf7;
+      --primary-light: #eef1ff;
+      --secondary-color: #6c757d;
+      --accent-color: #20c997;
+      --dark-color: #1e1e2d;
+      --light-color: #f8f9fa;
+      --border-radius: 8px;
+      --box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+      --transition: all 0.3s ease;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #333;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+      background-color: #f9f9f9;
+    }
+    
+    /* Navbar Styling */
+    .navbar {
+      background-color: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+      padding: 15px 0;
+      transition: var(--transition);
+    }
+    
+    .navbar.scrolled {
+      padding: 10px 0;
+      background-color: rgba(255, 255, 255, 0.98) !important;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: var(--primary-color) !important;
+    }
+    
+    .navbar-brand span {
+      color: var(--accent-color);
+    }
+    
+    .navbar-nav .nav-link {
+      color: var(--dark-color) !important;
+      font-weight: 500;
+      margin: 0 8px;
+      padding: 8px 16px !important;
+      border-radius: var(--border-radius);
+      transition: var(--transition);
+    }
+    
+    .navbar-nav .nav-link:hover,
+    .navbar-nav .nav-link.active {
+      background-color: var(--primary-light);
+      color: var(--primary-color) !important;
+    }
+    
+    .dropdown-menu {
+      border: none;
+      box-shadow: var(--box-shadow);
+      border-radius: var(--border-radius);
+      padding: 10px 0;
+      margin-top: 10px;
+    }
+    
+    .dropdown-item {
+      padding: 10px 20px;
+      transition: var(--transition);
+    }
+    
+    .dropdown-item:hover {
+      background-color: var(--primary-light);
+      color: var(--primary-color);
+    }
+    
+    /* Page Header */
+    .page-header {
+      background: linear-gradient(135deg, rgba(74, 108, 247, 0.9) 0%, rgba(32, 201, 151, 0.85) 100%);
+      color: white;
+      padding: 120px 0 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .page-header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&w=1911') center/cover no-repeat;
+      opacity: 0.15;
+      z-index: 1;
+    }
+    
+    .page-header-content {
+      position: relative;
+      z-index: 2;
+    }
+    
+    .page-title {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+      animation: fadeInDown 1s;
+    }
+    
+    .page-subtitle {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      max-width: 700px;
+      margin: 0 auto;
+      animation: fadeInUp 1.2s;
+    }
+    
+    /* Pricing Plans */
+    .pricing-section {
+      padding: 80px 0;
+      background-color: white;
+    }
+    
+    .pricing-tabs {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 50px;
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      max-width: 300px;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: var(--box-shadow);
+    }
+    
+    .pricing-tab {
+      flex: 1;
+      padding: 12px 20px;
+      background-color: var(--light-color);
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      transition: var(--transition);
+      text-align: center;
+    }
+    
+    .pricing-tab.active {
+      background-color: var(--primary-color);
+      color: white;
+    }
+    
+    .pricing-card {
+      background-color: white;
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      overflow: hidden;
+      transition: var(--transition);
+      position: relative;
+      height: 100%;
+      border: 2px solid transparent;
+    }
+    
+    .pricing-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+      border-color: var(--primary-color);
+    }
+    
+    .pricing-card.popular {
+      border-color: var(--primary-color);
+      transform: scale(1.05);
+    }
+    
+    .pricing-card.popular:hover {
+      transform: scale(1.05) translateY(-10px);
+    }
+    
+    .popular-badge {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background-color: var(--accent-color);
+      color: white;
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    
+    .pricing-header {
+      padding: 40px 30px;
+      text-align: center;
+      background-color: var(--primary-light);
+    }
+    
+    .pricing-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--dark-color);
+      margin-bottom: 10px;
+    }
+    
+    .pricing-description {
+      color: var(--secondary-color);
+      font-size: 0.95rem;
+      margin-bottom: 25px;
+    }
+    
+    .pricing-price {
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: var(--primary-color);
+      margin-bottom: 5px;
+      line-height: 1;
+    }
+    
+    .pricing-period {
+      color: var(--secondary-color);
+      font-size: 1rem;
+    }
+    
+    .pricing-features {
+      padding: 40px 30px;
+    }
+    
+    .pricing-features ul {
+      list-style: none;
+      padding-left: 0;
+      margin-bottom: 30px;
+    }
+    
+    .pricing-features li {
+      padding: 12px 0;
+      border-bottom: 1px solid #eee;
+      display: flex;
+      align-items: center;
+    }
+    
+    .pricing-features li:last-child {
+      border-bottom: none;
+    }
+    
+    .feature-check {
+      color: var(--accent-color);
+      margin-right: 12px;
+      font-size: 1.2rem;
+      min-width: 24px;
+    }
+    
+    .feature-unavailable {
+      color: #ccc;
+      margin-right: 12px;
+      font-size: 1.2rem;
+      min-width: 24px;
+    }
+    
+    .feature-text-unavailable {
+      color: #aaa;
+      text-decoration: line-through;
+    }
+    
+    /* Comparison Table */
+    .comparison-section {
+      padding: 80px 0;
+      background-color: var(--primary-light);
+    }
+    
+    .comparison-table {
+      background-color: white;
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--box-shadow);
+    }
+    
+    .comparison-header {
+      display: flex;
+      background-color: var(--primary-color);
+      color: white;
+    }
+    
+    .comparison-header-cell {
+      flex: 1;
+      padding: 20px;
+      text-align: center;
+      font-weight: 600;
+    }
+    
+    .comparison-header-cell:first-child {
+      background-color: var(--dark-color);
+    }
+    
+    .comparison-row {
+      display: flex;
+      border-bottom: 1px solid #eee;
+    }
+    
+    .comparison-row:last-child {
+      border-bottom: none;
+    }
+    
+    .comparison-cell {
+      flex: 1;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .comparison-cell:first-child {
+      justify-content: flex-start;
+      background-color: var(--light-color);
+      font-weight: 500;
+    }
+    
+    .comparison-check {
+      color: var(--accent-color);
+      font-size: 1.2rem;
+    }
+    
+    .comparison-cross {
+      color: #ff6b6b;
+      font-size: 1.2rem;
+    }
+    
+    /* FAQ Section */
+    .faq-section {
+      padding: 80px 0;
+      background-color: white;
+    }
+    
+    .faq-accordion .accordion-item {
+      border: none;
+      border-radius: var(--border-radius) !important;
+      margin-bottom: 15px;
+      box-shadow: var(--box-shadow);
+      overflow: hidden;
+    }
+    
+    .faq-accordion .accordion-button {
+      background-color: white;
+      color: var(--dark-color);
+      font-weight: 600;
+      padding: 20px 25px;
+      border: none;
+      box-shadow: none;
+      border-radius: var(--border-radius) !important;
+    }
+    
+    .faq-accordion .accordion-button:not(.collapsed) {
+      background-color: var(--primary-light);
+      color: var(--primary-color);
+      box-shadow: none;
+    }
+    
+    .faq-accordion .accordion-button::after {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%234a6cf7'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+    }
+    
+    .faq-accordion .accordion-button:not(.collapsed)::after {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%234a6cf7'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+    }
+    
+    .faq-accordion .accordion-body {
+      padding: 20px 25px;
+      background-color: white;
+      color: var(--secondary-color);
+    }
+    
+    /* CTA Section */
+    .cta-pricing-section {
+      padding: 80px 0;
+      background: linear-gradient(135deg, rgba(74, 108, 247, 0.9) 0%, rgba(32, 201, 151, 0.85) 100%);
+      color: white;
+      text-align: center;
+    }
+    
+    .cta-title-pricing {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    
+    /* Enterprise CTA */
+    .enterprise-section {
+      padding: 80px 0;
+      background-color: white;
+    }
+    
+    .enterprise-card {
+      background: linear-gradient(to right, var(--primary-light), #e9f7ef);
+      border-radius: var(--border-radius);
+      padding: 60px;
+      text-align: center;
+    }
+    
+    /* Footer */
+    .footer {
+      background-color: var(--dark-color);
+      color: #aaa;
+      padding: 70px 0 20px;
+    }
+    
+    .footer h5 {
+      color: white;
+      margin-bottom: 25px;
+      font-size: 1.2rem;
+    }
+    
+    .footer-links {
+      list-style: none;
+      padding-left: 0;
+    }
+    
+    .footer-links li {
+      margin-bottom: 12px;
+    }
+    
+    .footer-links a {
+      color: #aaa;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    
+    .footer-links a:hover {
+      color: white;
+      padding-left: 5px;
+    }
+    
+    .social-icons a {
+      display: inline-block;
+      width: 40px;
+      height: 40px;
+      line-height: 40px;
+      text-align: center;
+      background-color: rgba(255, 255, 255, 0.1);
+      color: white;
+      border-radius: 50%;
+      margin-right: 10px;
+      transition: var(--transition);
+    }
+    
+    .social-icons a:hover {
+      background-color: var(--primary-color);
+      transform: translateY(-5px);
+    }
+    
+    .copyright {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 20px;
+      margin-top: 50px;
+      text-align: center;
+      color: #888;
+    }
+    
+    /* Animations */
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: opacity 0.8s, transform 0.8s;
+    }
+    
+    .animate-on-scroll.animated {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    /* Responsive */
+    @media (max-width: 992px) {
+      .page-title {
+        font-size: 2.5rem;
+      }
+      
+      .navbar-nav {
+        text-align: center;
+        padding-top: 20px;
+      }
+      
+      .dropdown-menu {
+        text-align: center;
+      }
+      
+      .pricing-card.popular {
+        transform: scale(1);
+      }
+      
+      .pricing-card.popular:hover {
+        transform: translateY(-10px);
+      }
+      
+      .cta-title-pricing {
+        font-size: 2rem;
+      }
+      
+      .enterprise-card {
+        padding: 40px 30px;
+      }
+      
+      .comparison-header-cell,
+      .comparison-cell {
+        padding: 15px 10px;
+        font-size: 0.9rem;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .page-title {
+        font-size: 2rem;
+      }
+      
+      .page-subtitle {
+        font-size: 1.1rem;
+      }
+      
+      .pricing-price {
+        font-size: 2.8rem;
+      }
+      
+      .comparison-header {
+        flex-direction: column;
+      }
+      
+      .comparison-row {
+        flex-direction: column;
+      }
+      
+      .comparison-header-cell,
+      .comparison-cell {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+      }
+      
+      .comparison-cell:first-child {
+        background-color: var(--light-color);
+        font-weight: 600;
+      }
+    }
+    
+    @media (max-width: 576px) {
+      .pricing-tabs {
+        flex-direction: column;
+        max-width: 250px;
+      }
+      
+      .pricing-tab {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar (یکسان با صفحات دیگر) -->
+  <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Job<span>Portal</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="find-job.html">Find Job</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="employers.html">Employers</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="candidates.html">Candidates</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="blog.html">Blog</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown">Pages</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="about.html">About</a></li>
+              <li><a class="dropdown-item active" href="pricing.html">Pricing</a></li>
+              <li><a class="dropdown-item" href="faq.html">FAQ</a></li>
+              <li><a class="dropdown-item" href="terms.html">Terms</a></li>
+              <li><a class="dropdown-item" href="contact.html">Contact</a></li>
+            </ul>
+          </li>
+          <li class="nav-item ms-lg-3">
+            <a class="btn btn-primary" href="login.html">Login</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="container">
+      <div class="page-header-content">
+        <h1 class="page-title">Simple, Transparent Pricing</h1>
+        <p class="page-subtitle">Choose the plan that's right for you. No hidden fees, no long-term contracts. Cancel anytime.</p>
+        <div class="mt-4">
+          <a href="#plans" class="btn btn-light btn-lg px-4 me-3">View Plans</a>
+          <a href="#enterprise" class="btn btn-outline-light btn-lg px-4">Enterprise Solution</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Tabs -->
+  <div class="pricing-tabs">
+    <button class="pricing-tab active" data-period="monthly">Monthly</button>
+    <button class="pricing-tab" data-period="yearly">Yearly <span class="badge bg-success ms-2">Save 20%</span></button>
+  </div>
+
+  <!-- Pricing Plans -->
+  <section id="plans" class="pricing-section">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-lg-8 mx-auto text-center">
+          <h2 class="section-title animate-on-scroll">Plans for Every Need</h2>
+          <p class="section-subtitle animate-on-scroll">Whether you're a job seeker, a small business, or a large enterprise, we have a plan that fits your needs and budget.</p>
+        </div>
+      </div>
+      
+      <div class="row">
+        <!-- Basic Plan -->
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="pricing-card animate-on-scroll">
+            <div class="pricing-header">
+              <h3 class="pricing-title">Basic</h3>
+              <p class="pricing-description">Perfect for individual job seekers</p>
+              <div class="pricing-price monthly-price">$0</div>
+              <div class="pricing-price yearly-price d-none">$0</div>
+              <div class="pricing-period monthly-period">Free forever</div>
+              <div class="pricing-period yearly-period d-none">Free forever</div>
+            </div>
+            <div class="pricing-features">
+              <ul>
+                <li><i class="fas fa-check feature-check"></i> Create professional profile</li>
+                <li><i class="fas fa-check feature-check"></i> Apply to 10 jobs per month</li>
+                <li><i class="fas fa-check feature-check"></i> Basic job search filters</li>
+                <li><i class="fas fa-check feature-check"></i> Email notifications</li>
+                <li><i class="fas fa-times feature-unavailable"></i> <span class="feature-text-unavailable">Advanced job matching</span></li>
+                <li><i class="fas fa-times feature-unavailable"></i> <span class="feature-text-unavailable">Resume builder</span></li>
+                <li><i class="fas fa-times feature-unavailable"></i> <span class="feature-text-unavailable">Priority application</span></li>
+                <li><i class="fas fa-times feature-unavailable"></i> <span class="feature-text-unavailable">Career coaching</span></li>
+              </ul>
+              <a href="register.html" class="btn btn-outline-primary w-100">Get Started Free</a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Professional Plan -->
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="pricing-card popular animate-on-scroll">
+            <div class="popular-badge">Most Popular</div>
+            <div class="pricing-header">
+              <h3 class="pricing-title">Professional</h3>
+              <p class="pricing-description">For serious job seekers</p>
+              <div class="pricing-price monthly-price">$19<span class="fs-5">.99</span></div>
+              <div class="pricing-price yearly-price d-none">$15<span class="fs-5">.99</span><span class="fs-6 text-muted">/mo</span></div>
+              <div class="pricing-period monthly-period">per month</div>
+              <div class="pricing-period yearly-period d-none">billed annually</div>
+            </div>
+            <div class="pricing-features">
+              <ul>
+                <li><i class="fas fa-check feature-check"></i> Everything in Basic</li>
+                <li><i class="fas fa-check feature-check"></i> Unlimited job applications</li>
+                <li><i class="fas fa-check feature-check"></i> Advanced job matching</li>
+                <li><i class="fas fa-check feature-check"></i> Professional resume builder</li>
+                <li><i class="fas fa-check feature-check"></i> Priority application</li>
+                <li><i class="fas fa-check feature-check"></i> Interview preparation tools</li>
+                <li><i class="fas fa-times feature-unavailable"></i> <span class="feature-text-unavailable">Career coaching sessions</span></li>
+                <li><i class="fas fa-times feature-unavailable"></i> <span class="feature-text-unavailable">LinkedIn profile optimization</span></li>
+              </ul>
+              <a href="register.html?plan=professional" class="btn btn-primary w-100">Get Started</a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Premium Plan -->
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="pricing-card animate-on-scroll">
+            <div class="pricing-header">
+              <h3 class="pricing-title">Premium</h3>
+              <p class="pricing-description">For career acceleration</p>
+              <div class="pricing-price monthly-price">$39<span class="fs-5">.99</span></div>
+              <div class="pricing-price yearly-price d-none">$31<span class="fs-5">.99</span><span class="fs-6 text-muted">/mo</span></div>
+              <div class="pricing-period monthly-period">per month</div>
+              <div class="pricing-period yearly-period d-none">billed annually</div>
+            </div>
+            <div class="pricing-features">
+              <ul>
+                <li><i class="fas fa-check feature-check"></i> Everything in Professional</li>
+                <li><i class="fas fa-check feature-check"></i> 4 career coaching sessions</li>
+                <li><i class="fas fa-check feature-check"></i> LinkedIn profile optimization</li>
+                <li><i class="fas fa-check feature-check"></i> Salary negotiation guidance</li>
+                <li><i class="fas fa-check feature-check"></i> Access to exclusive job listings</li>
+                <li><i class="fas fa-check feature-check"></i> Direct recruiter introduction</li>
+                <li><i class="fas fa-check feature-check"></i> Career path planning</li>
+                <li><i class="fas fa-check feature-check"></i> Certificate of completion</li>
+              </ul>
+              <a href="register.html?plan=premium" class="btn btn-outline-primary w-100">Get Started</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- For Employers -->
+  <section class="pricing-section" style="background-color: var(--primary-light);">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-lg-8 mx-auto text-center">
+          <h2 class="section-title animate-on-scroll">Plans for Employers</h2>
+          <p class="section-subtitle animate-on-scroll">Find and hire top talent with our flexible employer plans</p>
+        </div>
+      </div>
+      
+      <div class="row">
+        <!-- Starter Plan -->
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="pricing-card animate-on-scroll">
+            <div class="pricing-header">
+              <h3 class="pricing-title">Starter</h3>
+              <p class="pricing-description">For small businesses</p>
+              <div class="pricing-price monthly-price">$99</div>
+              <div class="pricing-price yearly-price d-none">$79<span class="fs-6 text-muted">/mo</span></div>
+              <div class="pricing-period monthly-period">per month</div>
+              <div class="pricing-period yearly-period d-none">billed annually</div>
+            </div>
+            <div class="pricing-features">
+              <ul>
+                <li><i class="fas fa-check feature-check"></i> 3 active job postings</li>
+                <li><i class="fas fa-check feature-check"></i> 50 candidate applications</li>
+                <li><i class="fas fa-check feature-check"></i> Basic candidate search</li>
+                <li><i class="fas fa-check feature-check"></i> Company profile</li>
+                <li><i class="fas fa-times feature-unavailable"></i> <span class="feature-text-unavailable">Advanced candidate filtering</span></li>
+                <li><i class="fas fa-times feature-unavailable"></i> <span class="feature-text-unavailable">AI-powered matching</span></li>
+                <li><i class="fas fa-times feature-unavailable"></i> <span class="feature-text-unavailable">Interview scheduling</span></li>
+                <li><i class="fas fa-times feature-unavailable"></i> <span class="feature-text-unavailable">Dedicated support</span></li>
+              </ul>
+              <a href="register.html?plan=employer-starter" class="btn btn-outline-primary w-100">Get Started</a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Professional Plan -->
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="pricing-card popular animate-on-scroll">
+            <div class="popular-badge">Best Value</div>
+            <div class="pricing-header">
+              <h3 class="pricing-title">Professional</h3>
+              <p class="pricing-description">For growing companies</p>
+              <div class="pricing-price monthly-price">$249</div>
+              <div class="pricing-price yearly-price d-none">$199<span class="fs-6 text-muted">/mo</span></div>
+              <div class="pricing-period monthly-period">per month</div>
+              <div class="pricing-period yearly-period d-none">billed annually</div>
+            </div>
+            <div class="pricing-features">
+              <ul>
+                <li><i class="fas fa-check feature-check"></i> 10 active job postings</li>
+                <li><i class="fas fa-check feature-check"></i> 200 candidate applications</li>
+                <li><i class="fas fa-check feature-check"></i> Advanced candidate search</li>
+                <li><i class="fas fa-check feature-check"></i> AI-powered matching</li>
+                <li><i class="fas fa-check feature-check"></i> Interview scheduling</li>
+                <li><i class="fas fa-check feature-check"></i> Basic analytics dashboard</li>
+                <li><i class="fas fa-times feature-unavailable"></i> <span class="feature-text-unavailable">Custom career pages</span></li>
+                <li><i class="fas fa-times feature-unavailable"></i> <span class="feature-text-unavailable">Dedicated account manager</span></li>
+              </ul>
+              <a href="register.html?plan=employer-professional" class="btn btn-primary w-100">Get Started</a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Enterprise Plan -->
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="pricing-card animate-on-scroll">
+            <div class="pricing-header">
+              <h3 class="pricing-title">Enterprise</h3>
+              <p class="pricing-description">For large organizations</p>
+              <div class="pricing-price monthly-price">$499</div>
+              <div class="pricing-price yearly-price d-none">$399<span class="fs-6 text-muted">/mo</span></div>
+              <div class="pricing-period monthly-period">per month</div>
+              <div class="pricing-period yearly-period d-none">billed annually</div>
+            </div>
+            <div class="pricing-features">
+              <ul>
+                <li><i class="fas fa-check feature-check"></i> Unlimited job postings</li>
+                <li><i class="fas fa-check feature-check"></i> Unlimited applications</li>
+                <li><i class="fas fa-check feature-check"></i> Custom career pages</li>
+                <li><i class="fas fa-check feature-check"></i> Advanced AI matching</li>
+                <li><i class="fas fa-check feature-check"></i> Advanced analytics & reporting</li>
+                <li><i class="fas fa-check feature-check"></i> Dedicated account manager</li>
+                <li><i class="fas fa-check feature-check"></i> API access</li>
+                <li><i class="fas fa-check feature-check"></i> Custom onboarding & training</li>
+              </ul>
+              <a href="contact.html" class="btn btn-outline-primary w-100">Contact Sales</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison Table -->
+  <section class="comparison-section">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-lg-8 mx-auto text-center">
+          <h2 class="section-title animate-on-scroll">Plan Comparison</h2>
+          <p class="section-subtitle animate-on-scroll">Compare features across our job seeker plans</p>
+        </div>
+      </div>
+      
+      <div class="comparison-table animate-on-scroll">
+        <div class="comparison-header">
+          <div class="comparison-header-cell">Features</div>
+          <div class="comparison-header-cell">Basic</div>
+          <div class="comparison-header-cell">Professional</div>
+          <div class="comparison-header-cell">Premium</div>
+        </div>
+        
+        <div class="comparison-row">
+          <div class="comparison-cell">Job Applications</div>
+          <div class="comparison-cell">10/month</div>
+          <div class="comparison-cell">Unlimited</div>
+          <div class="comparison-cell">Unlimited</div>
+        </div>
+        
+        <div class="comparison-row">
+          <div class="comparison-cell">Advanced Job Matching</div>
+          <div class="comparison-cell"><i class="fas fa-times comparison-cross"></i></div>
+          <div class="comparison-cell"><i class="fas fa-check comparison-check"></i></div>
+          <div class="comparison-cell"><i class="fas fa-check comparison-check"></i></div>
+        </div>
+        
+        <div class="comparison-row">
+          <div class="comparison-cell">Resume Builder</div>
+          <div class="comparison-cell"><i class="fas fa-times comparison-cross"></i></div>
+          <div class="comparison-cell"><i class="fas fa-check comparison-check"></i></div>
+          <div class="comparison-cell"><i class="fas fa-check comparison-check"></i></div>
+        </div>
+        
+        <div class="comparison-row">
+          <div class="comparison-cell">Priority Application</div>
+          <div class="comparison-cell"><i class="fas fa-times comparison-cross"></i></div>
+          <div class="comparison-cell"><i class="fas fa-check comparison-check"></i></div>
+          <div class="comparison-cell"><i class="fas fa-check comparison-check"></i></div>
+        </div>
+        
+        <div class="comparison-row">
+          <div class="comparison-cell">Interview Preparation</div>
+          <div class="comparison-cell"><i class="fas fa-times comparison-cross"></i></div>
+          <div class="comparison-cell"><i class="fas fa-check comparison-check"></i></div>
+          <div class="comparison-cell"><i class="fas fa-check comparison-check"></i></div>
+        </div>
+        
+        <div class="comparison-row">
+          <div class="comparison-cell">Career Coaching</div>
+          <div class="comparison-cell"><i class="fas fa-times comparison-cross"></i></div>
+          <div class="comparison-cell"><i class="fas fa-times comparison-cross"></i></div>
+          <div class="comparison-cell">4 sessions</div>
+        </div>
+        
+        <div class="comparison-row">
+          <div class="comparison-cell">LinkedIn Optimization</div>
+          <div class="comparison-cell"><i class="fas fa-times comparison-cross"></i></div>
+          <div class="comparison-cell"><i class="fas fa-times comparison-cross"></i></div>
+          <div class="comparison-cell"><i class="fas fa-check comparison-check"></i></div>
+        </div>
+        
+        <div class="comparison-row">
+          <div class="comparison-cell">Exclusive Job Listings</div>
+          <div class="comparison-cell"><i class="fas fa-times comparison-cross"></i></div>
+          <div class="comparison-cell"><i class="fas fa-times comparison-cross"></i></div>
+          <div class="comparison-cell"><i class="fas fa-check comparison-check"></i></div>
+        </div>
+        
+        <div class="comparison-row">
+          <div class="comparison-cell">Support</div>
+          <div class="comparison-cell">Email only</div>
+          <div class="comparison-cell">Priority email</div>
+          <div class="comparison-cell">24/7 phone & email</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="faq-section">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-lg-8 mx-auto text-center">
+          <h2 class="section-title animate-on-scroll">Frequently Asked Questions</h2>
+          <p class="section-subtitle animate-on-scroll">Get answers to common questions about our pricing and plans</p>
+        </div>
+      </div>
+      
+      <div class="row">
+        <div class="col-lg-10 mx-auto">
+          <div class="faq-accordion" id="faqAccordion">
+            <!-- FAQ Item 1 -->
+            <div class="accordion-item animate-on-scroll">
+              <h2 class="accordion-header" id="faqHeading1">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse1">
+                  Can I switch between plans at any time?
+                </button>
+              </h2>
+              <div id="faqCollapse1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  Yes, you can upgrade or downgrade your plan at any time. When you upgrade, you'll be charged the prorated difference for the remainder of your billing cycle. When you downgrade, the changes will take effect at the start of your next billing cycle.
+                </div>
+              </div>
+            </div>
+            
+            <!-- FAQ Item 2 -->
+            <div class="accordion-item animate-on-scroll">
+              <h2 class="accordion-header" id="faqHeading2">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse2">
+                  Is there a free trial for paid plans?
+                </button>
+              </h2>
+              <div id="faqCollapse2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  Yes, we offer a 14-day free trial for all paid plans. During the trial period, you'll have full access to all features of the plan you select. No credit card is required to start the trial.
+                </div>
+              </div>
+            </div>
+            
+            <!-- FAQ Item 3 -->
+            <div class="accordion-item animate-on-scroll">
+              <h2 class="accordion-header" id="faqHeading3">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse3">
+                  What payment methods do you accept?
+                </button>
+              </h2>
+              <div id="faqCollapse3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  We accept all major credit cards (Visa, MasterCard, American Express), PayPal, and bank transfers for annual plans. All payments are processed securely through our PCI-compliant payment processor.
+                </div>
+              </div>
+            </div>
+            
+            <!-- FAQ Item 4 -->
+            <div class="accordion-item animate-on-scroll">
+              <h2 class="accordion-header" id="faqHeading4">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse4">
+                  Can I cancel my subscription anytime?
+                </button>
+              </h2>
+              <div id="faqCollapse4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  Yes, you can cancel your subscription at any time. If you cancel during a billing period, you'll continue to have access to your plan's features until the end of that billing period. We don't charge cancellation fees.
+                </div>
+              </div>
+            </div>
+            
+            <!-- FAQ Item 5 -->
+            <div class="accordion-item animate-on-scroll">
+              <h2 class="accordion-header" id="faqHeading5">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse5">
+                  Do you offer discounts for nonprofits or educational institutions?
+                </button>
+              </h2>
+              <div id="faqCollapse5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  Yes, we offer special discounted pricing for registered nonprofit organizations and accredited educational institutions. Please contact our sales team with proof of your status to learn more about our nonprofit and education pricing.
+                </div>
+              </div>
+            </div>
+            
+            <!-- FAQ Item 6 -->
+            <div class="accordion-item animate-on-scroll">
+              <h2 class="accordion-header" id="faqHeading6">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse6">
+                  Are there any hidden fees or setup costs?
+                </button>
+              </h2>
+              <div id="faqCollapse6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  No, there are no hidden fees or setup costs. The price you see is the price you pay. The only additional charges would be for add-on services that you explicitly choose to purchase, such as additional career coaching sessions beyond what's included in your plan.
+                </div>
+              </div>
+            </div>
+            
+            <!-- FAQ Item 7 -->
+            <div class="accordion-item animate-on-scroll">
+              <h2 class="accordion-header" id="faqHeading7">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse7">
+                  What happens if I exceed my plan limits?
+                </button>
+              </h2>
+              <div id="faqCollapse7" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  If you're on a plan with limits (like the number of job applications or active job postings), you'll be notified when you're approaching your limit. You can then choose to upgrade your plan or purchase additional capacity as needed. For job seekers, exceeding application limits means you'll need to wait until the next month or upgrade. For employers, you can purchase additional job postings or upgrade to a higher plan.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Enterprise CTA -->
+  <section id="enterprise" class="enterprise-section">
+    <div class="container">
+      <div class="enterprise-card animate-on-scroll">
+        <h2 class="mb-4">Need a Custom Enterprise Solution?</h2>
+        <p class="mb-4">For large organizations with unique hiring needs, we offer custom enterprise solutions with volume discounts, dedicated support, and tailored features.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+          <a href="contact.html" class="btn btn-primary btn-lg px-5">Contact Sales</a>
+          <a href="tel:+15551234567" class="btn btn-outline-primary btn-lg px-5"><i class="fas fa-phone me-2"></i> Call Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-pricing-section">
+    <div class="container">
+      <h2 class="cta-title-pricing">Ready to Get Started?</h2>
+      <p class="mb-4">Join thousands of job seekers and employers who have found success with JobPortal.</p>
+      <div class="d-flex flex-wrap justify-content-center gap-3">
+        <a href="register.html" class="btn btn-light btn-lg px-5">Start Free Trial</a>
+        <a href="contact.html" class="btn btn-outline-light btn-lg px-5">Schedule a Demo</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 col-md-6 mb-5">
+          <h5>JobPortal</h5>
+          <p class="mt-3">Connecting talented professionals with top employers worldwide. Find your perfect job match today.</p>
+          <div class="social-icons mt-4">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        
+        <div class="col-lg-2 col-md-6 mb-5">
+          <h5>Quick Links</h5>
+          <ul class="footer-links mt-3">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="find-job.html">Find Job</a></li>
+            <li><a href="employers.html">Employers</a></li>
+            <li><a href="candidates.html">Candidates</a></li>
+            <li><a href="blog.html">Blog</a></li>
+          </ul>
+        </div>
+        
+        <div class="col-lg-3 col-md-6 mb-5">
+          <h5>Resources</h5>
+          <ul class="footer-links mt-3">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+        
+        <div class="col-lg-3 col-md-6 mb-5">
+          <h5>Contact Us</h5>
+          <ul class="footer-links mt-3">
+            <li><i class="fas fa-map-marker-alt me-2"></i> 123 Business Ave, Suite 100</li>
+            <li><i class="fas fa-phone me-2"></i> +1 (555) 123-4567</li>
+            <li><i class="fas fa-envelope me-2"></i> info@jobportal.com</li>
+          </ul>
+          <div class="mt-4">
+            <h6>Subscribe to Newsletter</h6>
+            <div class="input-group mt-2">
+              <input type="email" class="form-control bg-dark border-dark" placeholder="Your email">
+              <button class="btn btn-primary" type="button">Subscribe</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="copyright">
+        <p>&copy; 2025 JobPortal. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Navbar scroll effect (یکسان با صفحات دیگر)
+    const navbar = document.querySelector('.navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Animate on scroll
+    const animateOnScroll = () => {
+      const elements = document.querySelectorAll('.animate-on-scroll');
+      
+      elements.forEach(element => {
+        const elementPosition = element.getBoundingClientRect().top;
+        const screenPosition = window.innerHeight / 1.2;
+        
+        if (elementPosition < screenPosition) {
+          element.classList.add('animated');
+        }
+      });
+    };
+    
+    window.addEventListener('scroll', animateOnScroll);
+    window.addEventListener('load', animateOnScroll);
+
+    // Pricing tabs functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const pricingTabs = document.querySelectorAll('.pricing-tab');
+      const monthlyPrices = document.querySelectorAll('.monthly-price');
+      const yearlyPrices = document.querySelectorAll('.yearly-price');
+      const monthlyPeriods = document.querySelectorAll('.monthly-period');
+      const yearlyPeriods = document.querySelectorAll('.yearly-period');
+      
+      pricingTabs.forEach(tab => {
+        tab.addEventListener('click', function() {
+          // Remove active class from all tabs
+          pricingTabs.forEach(t => t.classList.remove('active'));
+          
+          // Add active class to clicked tab
+          this.classList.add('active');
+          
+          const period = this.getAttribute('data-period');
+          
+          if (period === 'monthly') {
+            // Show monthly prices
+            monthlyPrices.forEach(price => price.classList.remove('d-none'));
+            yearlyPrices.forEach(price => price.classList.add('d-none'));
+            monthlyPeriods.forEach(period => period.classList.remove('d-none'));
+            yearlyPeriods.forEach(period => period.classList.add('d-none'));
+          } else {
+            // Show yearly prices
+            monthlyPrices.forEach(price => price.classList.add('d-none'));
+            yearlyPrices.forEach(price => price.classList.remove('d-none'));
+            monthlyPeriods.forEach(period => period.classList.add('d-none'));
+            yearlyPeriods.forEach(period => period.classList.remove('d-none'));
+          }
+        });
+      });
+      
+      // Plan selection tracking
+      const planButtons = document.querySelectorAll('.pricing-card .btn');
+      planButtons.forEach(button => {
+        button.addEventListener('click', function(e) {
+          const planCard = this.closest('.pricing-card');
+          const planTitle = planCard.querySelector('.pricing-title').textContent;
+          const planPrice = planCard.querySelector('.pricing-price:not(.d-none)').textContent;
+          
+          showToast(`Selected ${planTitle} plan for ${planPrice}`);
+          
+          // In a real application, this would track the selection and redirect
+          // setTimeout(() => {
+          //   window.location.href = this.getAttribute('href');
+          // }, 1000);
+        });
+      });
+      
+      // FAQ accordion animation
+      const faqItems = document.querySelectorAll('.accordion-item');
+      faqItems.forEach((item, index) => {
+        item.style.transitionDelay = `${index * 0.1}s`;
+      });
+      
+      // Newsletter subscription
+      const newsletterBtn = document.querySelector('.footer .btn-primary');
+      newsletterBtn.addEventListener('click', function() {
+        const emailInput = this.closest('.input-group').querySelector('input[type="email"]');
+        if (emailInput.value.trim()) {
+          showToast('Thank you for subscribing to our newsletter!');
+          emailInput.value = '';
+        } else {
+          showToast('Please enter your email address.');
+        }
+      });
+    });
+    
+    // Toast notification function
+    function showToast(message) {
+      // Create toast element
+      const toast = document.createElement('div');
+      toast.className = 'toast-notification';
+      toast.innerHTML = `
+        <div class="toast-content">
+          <i class="fas fa-check-circle me-2"></i>
+          <span>${message}</span>
+        </div>
+      `;
+      
+      // Add styles
+      toast.style.position = 'fixed';
+      toast.style.bottom = '20px';
+      toast.style.right = '20px';
+      toast.style.backgroundColor = 'var(--primary-color)';
+      toast.style.color = 'white';
+      toast.style.padding = '15px 20px';
+      toast.style.borderRadius = 'var(--border-radius)';
+      toast.style.boxShadow = 'var(--box-shadow)';
+      toast.style.zIndex = '9999';
+      toast.style.transition = 'all 0.3s ease';
+      toast.style.transform = 'translateY(100px)';
+      toast.style.opacity = '0';
+      
+      // Add to body
+      document.body.appendChild(toast);
+      
+      // Animate in
+      setTimeout(() => {
+        toast.style.transform = 'translateY(0)';
+        toast.style.opacity = '1';
+      }, 10);
+      
+      // Remove after 3 seconds
+      setTimeout(() => {
+        toast.style.transform = 'translateY(100px)';
+        toast.style.opacity = '0';
+        setTimeout(() => {
+          document.body.removeChild(toast);
+        }, 300);
+      }, 3000);
+    }
+    
+    // Dropdown hover effect (یکسان با صفحات دیگر)
+    const dropdowns = document.querySelectorAll('.dropdown');
+    dropdowns.forEach(dropdown => {
+      dropdown.addEventListener('mouseenter', () => {
+        dropdown.querySelector('.dropdown-toggle').classList.add('show');
+        dropdown.querySelector('.dropdown-menu').classList.add('show');
+      });
+      
+      dropdown.addEventListener('mouseleave', () => {
+        dropdown.querySelector('.dropdown-toggle').classList.remove('show');
+        dropdown.querySelector('.dropdown-menu').classList.remove('show');
+      });
+    });
+  </script>
+</body>
+</html>

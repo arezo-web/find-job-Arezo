@@ -1,0 +1,889 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms of Service - JobPortal</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #4a6cf7;
+      --primary-light: #eef1ff;
+      --secondary-color: #6c757d;
+      --accent-color: #20c997;
+      --dark-color: #1e1e2d;
+      --light-color: #f8f9fa;
+      --border-radius: 8px;
+      --box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+      --transition: all 0.3s ease;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #333;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+      background-color: #f9f9f9;
+    }
+    
+    /* Navbar Styling */
+    .navbar {
+      background-color: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+      padding: 15px 0;
+      transition: var(--transition);
+    }
+    
+    .navbar.scrolled {
+      padding: 10px 0;
+      background-color: rgba(255, 255, 255, 0.98) !important;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: var(--primary-color) !important;
+    }
+    
+    .navbar-brand span {
+      color: var(--accent-color);
+    }
+    
+    .navbar-nav .nav-link {
+      color: var(--dark-color) !important;
+      font-weight: 500;
+      margin: 0 8px;
+      padding: 8px 16px !important;
+      border-radius: var(--border-radius);
+      transition: var(--transition);
+    }
+    
+    .navbar-nav .nav-link:hover,
+    .navbar-nav .nav-link.active {
+      background-color: var(--primary-light);
+      color: var(--primary-color) !important;
+    }
+    
+    .dropdown-menu {
+      border: none;
+      box-shadow: var(--box-shadow);
+      border-radius: var(--border-radius);
+      padding: 10px 0;
+      margin-top: 10px;
+    }
+    
+    .dropdown-item {
+      padding: 10px 20px;
+      transition: var(--transition);
+    }
+    
+    .dropdown-item:hover {
+      background-color: var(--primary-light);
+      color: var(--primary-color);
+    }
+    
+    /* Page Header */
+    .page-header {
+      background: linear-gradient(135deg, rgba(74, 108, 247, 0.9) 0%, rgba(32, 201, 151, 0.85) 100%);
+      color: white;
+      padding: 120px 0 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .page-header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&w=1911') center/cover no-repeat;
+      opacity: 0.15;
+      z-index: 1;
+    }
+    
+    .page-header-content {
+      position: relative;
+      z-index: 2;
+    }
+    
+    .page-title {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+      animation: fadeInDown 1s;
+    }
+    
+    .page-subtitle {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      max-width: 700px;
+      margin: 0 auto;
+      animation: fadeInUp 1.2s;
+    }
+    
+    /* Terms Content */
+    .terms-section {
+      padding: 80px 0;
+      background-color: white;
+    }
+    
+    .terms-sidebar {
+      position: sticky;
+      top: 100px;
+      background-color: var(--light-color);
+      border-radius: var(--border-radius);
+      padding: 30px;
+      box-shadow: var(--box-shadow);
+      margin-bottom: 30px;
+    }
+    
+    .terms-nav {
+      list-style: none;
+      padding-left: 0;
+    }
+    
+    .terms-nav li {
+      margin-bottom: 10px;
+    }
+    
+    .terms-nav a {
+      color: var(--dark-color);
+      text-decoration: none;
+      padding: 10px 15px;
+      display: block;
+      border-radius: var(--border-radius);
+      transition: var(--transition);
+    }
+    
+    .terms-nav a:hover,
+    .terms-nav a.active {
+      background-color: var(--primary-light);
+      color: var(--primary-color);
+    }
+    
+    .terms-content {
+      padding-left: 30px;
+    }
+    
+    .terms-section-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 25px;
+      color: var(--dark-color);
+      padding-bottom: 15px;
+      border-bottom: 2px solid var(--primary-light);
+    }
+    
+    .terms-subtitle {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-top: 30px;
+      margin-bottom: 15px;
+      color: var(--dark-color);
+    }
+    
+    .terms-text {
+      margin-bottom: 20px;
+      line-height: 1.7;
+      color: var(--secondary-color);
+    }
+    
+    .terms-list {
+      padding-left: 20px;
+      margin-bottom: 20px;
+    }
+    
+    .terms-list li {
+      margin-bottom: 10px;
+      color: var(--secondary-color);
+    }
+    
+    .highlight-box {
+      background-color: var(--primary-light);
+      border-left: 4px solid var(--primary-color);
+      padding: 20px;
+      border-radius: var(--border-radius);
+      margin: 25px 0;
+    }
+    
+    .update-info {
+      background-color: #fff8e1;
+      border-left: 4px solid #ffc107;
+      padding: 20px;
+      border-radius: var(--border-radius);
+      margin: 25px 0;
+    }
+    
+    /* Contact CTA */
+    .contact-terms-section {
+      padding: 80px 0;
+      background-color: var(--primary-light);
+    }
+    
+    .contact-terms-card {
+      background: linear-gradient(to right, var(--primary-light), #e9f7ef);
+      border-radius: var(--border-radius);
+      padding: 60px;
+      text-align: center;
+    }
+    
+    /* Footer */
+    .footer {
+      background-color: var(--dark-color);
+      color: #aaa;
+      padding: 70px 0 20px;
+    }
+    
+    .footer h5 {
+      color: white;
+      margin-bottom: 25px;
+      font-size: 1.2rem;
+    }
+    
+    .footer-links {
+      list-style: none;
+      padding-left: 0;
+    }
+    
+    .footer-links li {
+      margin-bottom: 12px;
+    }
+    
+    .footer-links a {
+      color: #aaa;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    
+    .footer-links a:hover {
+      color: white;
+      padding-left: 5px;
+    }
+    
+    .social-icons a {
+      display: inline-block;
+      width: 40px;
+      height: 40px;
+      line-height: 40px;
+      text-align: center;
+      background-color: rgba(255, 255, 255, 0.1);
+      color: white;
+      border-radius: 50%;
+      margin-right: 10px;
+      transition: var(--transition);
+    }
+    
+    .social-icons a:hover {
+      background-color: var(--primary-color);
+      transform: translateY(-5px);
+    }
+    
+    .copyright {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 20px;
+      margin-top: 50px;
+      text-align: center;
+      color: #888;
+    }
+    
+    /* Animations */
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: opacity 0.8s, transform 0.8s;
+    }
+    
+    .animate-on-scroll.animated {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    /* Responsive */
+    @media (max-width: 992px) {
+      .page-title {
+        font-size: 2.5rem;
+      }
+      
+      .navbar-nav {
+        text-align: center;
+        padding-top: 20px;
+      }
+      
+      .dropdown-menu {
+        text-align: center;
+      }
+      
+      .terms-sidebar {
+        position: static;
+        margin-bottom: 40px;
+      }
+      
+      .terms-content {
+        padding-left: 0;
+      }
+      
+      .contact-terms-card {
+        padding: 40px 30px;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .page-title {
+        font-size: 2rem;
+      }
+      
+      .page-subtitle {
+        font-size: 1.1rem;
+      }
+      
+      .terms-section-title {
+        font-size: 1.6rem;
+      }
+      
+      .terms-subtitle {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar (یکسان با صفحات دیگر) -->
+  <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Job<span>Portal</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="find-job.html">Find Job</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="employers.html">Employers</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="candidates.html">Candidates</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="blog.html">Blog</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown">Pages</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="about.html">About</a></li>
+              <li><a class="dropdown-item" href="pricing.html">Pricing</a></li>
+              <li><a class="dropdown-item" href="faq.html">FAQ</a></li>
+              <li><a class="dropdown-item active" href="terms.html">Terms</a></li>
+              <li><a class="dropdown-item" href="contact.html">Contact</a></li>
+            </ul>
+          </li>
+          <li class="nav-item ms-lg-3">
+            <a class="btn btn-primary" href="login.html">Login</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="container">
+      <div class="page-header-content">
+        <h1 class="page-title">Terms of Service</h1>
+        <p class="page-subtitle">Please read these terms carefully before using JobPortal. By accessing or using our services, you agree to be bound by these terms.</p>
+        <div class="mt-4">
+          <a href="#last-updated" class="btn btn-light btn-lg px-4 me-3">Last Updated</a>
+          <a href="#contact" class="btn btn-outline-light btn-lg px-4">Contact Legal</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Terms Content -->
+  <section class="terms-section">
+    <div class="container">
+      <div class="row">
+        <!-- Sidebar Navigation -->
+        <div class="col-lg-4">
+          <div class="terms-sidebar animate-on-scroll">
+            <h4 class="mb-4">Table of Contents</h4>
+            <ul class="terms-nav">
+              <li><a href="#acceptance" class="active">1. Acceptance of Terms</a></li>
+              <li><a href="#services">2. Description of Services</a></li>
+              <li><a href="#eligibility">3. Eligibility</a></li>
+              <li><a href="#user-accounts">4. User Accounts</a></li>
+              <li><a href="#user-responsibilities">5. User Responsibilities</a></li>
+              <li><a href="#intellectual-property">6. Intellectual Property</a></li>
+              <li><a href="#privacy">7. Privacy Policy</a></li>
+              <li><a href="#termination">8. Termination</a></li>
+              <li><a href="#disclaimer">9. Disclaimer of Warranties</a></li>
+              <li><a href="#limitation">10. Limitation of Liability</a></li>
+              <li><a href="#governing-law">11. Governing Law</a></li>
+              <li><a href="#changes">12. Changes to Terms</a></li>
+              <li><a href="#contact">13. Contact Information</a></li>
+            </ul>
+            
+            <div class="mt-5">
+              <h5>Related Documents</h5>
+              <ul class="terms-nav">
+                <li><a href="privacy.html"><i class="fas fa-shield-alt me-2"></i> Privacy Policy</a></li>
+                <li><a href="cookie-policy.html"><i class="fas fa-cookie-bite me-2"></i> Cookie Policy</a></li>
+                <li><a href="acceptable-use.html"><i class="fas fa-user-check me-2"></i> Acceptable Use Policy</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="col-lg-8">
+          <div class="terms-content">
+            <div id="last-updated" class="update-info animate-on-scroll">
+              <p><strong>Last Updated:</strong> March 15, 2025</p>
+              <p>These Terms of Service constitute a legally binding agreement made between you, whether personally or on behalf of an entity ("you") and JobPortal ("we," "us" or "our"), concerning your access to and use of the JobPortal website as well as any other media form, media channel, mobile website or mobile application related, linked, or otherwise connected thereto (collectively, the "Site").</p>
+            </div>
+            
+            <!-- Section 1 -->
+            <section id="acceptance" class="mb-5">
+              <h2 class="terms-section-title animate-on-scroll">1. Acceptance of Terms</h2>
+              <p class="terms-text animate-on-scroll">By accessing and using JobPortal, you accept and agree to be bound by the terms and provision of this agreement. In addition, when using this Site's particular services, you shall be subject to any posted guidelines or rules applicable to such services, which may be posted and modified from time to time. All such guidelines or rules are hereby incorporated by reference into the Terms.</p>
+              <p class="terms-text animate-on-scroll">IF YOU DO NOT AGREE TO ALL OF THESE TERMS, DO NOT USE THIS SITE. These Terms of Service apply to all users of the Site, including without limitation users who are browsers, vendors, customers, merchants, and/or contributors of content.</p>
+            </section>
+            
+            <!-- Section 2 -->
+            <section id="services" class="mb-5">
+              <h2 class="terms-section-title animate-on-scroll">2. Description of Services</h2>
+              <p class="terms-text animate-on-scroll">JobPortal provides an online platform that connects job seekers with employers. Our services include, but are not limited to:</p>
+              <ul class="terms-list animate-on-scroll">
+                <li>Job search and posting capabilities</li>
+                <li>Candidate profile creation and management</li>
+                <li>Employer company profile creation and management</li>
+                <li>Application submission and tracking</li>
+                <li>Communication tools for job seekers and employers</li>
+                <li>Career resources and tools</li>
+                <li>Analytics and reporting features</li>
+              </ul>
+              <p class="terms-text animate-on-scroll">We reserve the right to modify, suspend, or discontinue any aspect of the Services at any time, including the availability of any feature, database, or content. We may also impose limits on certain features and services or restrict your access to parts or all of the Services without notice or liability.</p>
+            </section>
+            
+            <!-- Section 3 -->
+            <section id="eligibility" class="mb-5">
+              <h2 class="terms-section-title animate-on-scroll">3. Eligibility</h2>
+              <p class="terms-text animate-on-scroll">To use our Services, you must:</p>
+              <ul class="terms-list animate-on-scroll">
+                <li>Be at least 18 years of age or the age of majority in your jurisdiction</li>
+                <li>Have the legal capacity to enter into a binding contract</li>
+                <li>Not be prohibited from receiving our Services under applicable laws</li>
+                <li>Provide accurate and complete registration information</li>
+              </ul>
+              <div class="highlight-box animate-on-scroll">
+                <p><strong>Important:</strong> By using JobPortal, you represent and warrant that you meet all the eligibility requirements listed above, and that you will not use the Services in any way that violates any applicable law or regulation.</p>
+              </div>
+            </section>
+            
+            <!-- Section 4 -->
+            <section id="user-accounts" class="mb-5">
+              <h2 class="terms-section-title animate-on-scroll">4. User Accounts</h2>
+              <p class="terms-text animate-on-scroll">When you create an account with us, you must provide information that is accurate, complete, and current at all times. Failure to do so constitutes a breach of the Terms, which may result in immediate termination of your account on our Service.</p>
+              
+              <h3 class="terms-subtitle animate-on-scroll">Account Security</h3>
+              <p class="terms-text animate-on-scroll">You are responsible for safeguarding the password that you use to access the Service and for any activities or actions under your password. You agree not to disclose your password to any third party. You must notify us immediately upon becoming aware of any breach of security or unauthorized use of your account.</p>
+              
+              <h3 class="terms-subtitle animate-on-scroll">Account Types</h3>
+              <p class="terms-text animate-on-scroll">JobPortal offers different types of accounts:</p>
+              <ul class="terms-list animate-on-scroll">
+                <li><strong>Job Seeker Accounts:</strong> For individuals looking for employment opportunities</li>
+                <li><strong>Employer Accounts:</strong> For companies and organizations looking to hire talent</li>
+                <li><strong>Agency Accounts:</strong> For recruitment agencies (requires special approval)</li>
+              </ul>
+            </section>
+            
+            <!-- Section 5 -->
+            <section id="user-responsibilities" class="mb-5">
+              <h2 class="terms-section-title animate-on-scroll">5. User Responsibilities</h2>
+              <p class="terms-text animate-on-scroll">As a user of JobPortal, you agree to:</p>
+              
+              <h3 class="terms-subtitle animate-on-scroll">For Job Seekers</h3>
+              <ul class="terms-list animate-on-scroll">
+                <li>Provide accurate and truthful information in your profile</li>
+                <li>Only apply for positions for which you are qualified</li>
+                <li>Respond professionally to employer communications</li>
+                <li>Notify employers if you are no longer available for a position</li>
+                <li>Not misrepresent your qualifications, experience, or education</li>
+              </ul>
+              
+              <h3 class="terms-subtitle animate-on-scroll">For Employers</h3>
+              <ul class="terms-list animate-on-scroll">
+                <li>Post accurate and non-discriminatory job descriptions</li>
+                <li>Respond to applicants in a timely manner</li>
+                <li>Comply with all applicable employment laws</li>
+                <li>Not misuse candidate information</li>
+                <li>Provide accurate company information</li>
+              </ul>
+              
+              <h3 class="terms-subtitle animate-on-scroll">Prohibited Activities</h3>
+              <p class="terms-text animate-on-scroll">You agree not to use the Service to:</p>
+              <ul class="terms-list animate-on-scroll">
+                <li>Post false, inaccurate, misleading, defamatory, or libelous content</li>
+                <li>Harass, abuse, or harm another person</li>
+                <li>Impersonate any person or entity</li>
+                <li>Violate any applicable law or regulation</li>
+                <li>Collect or harvest any information from the Service</li>
+                <li>Interfere with or disrupt the integrity or performance of the Service</li>
+                <li>Attempt to gain unauthorized access to the Service or its related systems</li>
+              </ul>
+            </section>
+            
+            <!-- Section 6 -->
+            <section id="intellectual-property" class="mb-5">
+              <h2 class="terms-section-title animate-on-scroll">6. Intellectual Property</h2>
+              <p class="terms-text animate-on-scroll">The Service and its original content, features, and functionality are and will remain the exclusive property of JobPortal and its licensors. The Service is protected by copyright, trademark, and other laws of both the United States and foreign countries. Our trademarks and trade dress may not be used in connection with any product or service without the prior written consent of JobPortal.</p>
+              
+              <div class="highlight-box animate-on-scroll">
+                <p><strong>User Content:</strong> By posting content to JobPortal, you grant us a non-exclusive, worldwide, royalty-free, sublicensable, and transferable license to use, reproduce, distribute, prepare derivative works of, display, and perform the content in connection with the Service.</p>
+              </div>
+            </section>
+            
+            <!-- Section 7 -->
+            <section id="privacy" class="mb-5">
+              <h2 class="terms-section-title animate-on-scroll">7. Privacy Policy</h2>
+              <p class="terms-text animate-on-scroll">Your privacy is important to us. Our Privacy Policy explains how we collect, use, and protect your personal information. By using the Service, you agree to the collection and use of information in accordance with our Privacy Policy.</p>
+              <p class="terms-text animate-on-scroll">Please review our <a href="privacy.html">Privacy Policy</a> for more information about our data practices.</p>
+            </section>
+            
+            <!-- Section 8 -->
+            <section id="termination" class="mb-5">
+              <h2 class="terms-section-title animate-on-scroll">8. Termination</h2>
+              <p class="terms-text animate-on-scroll">We may terminate or suspend your account immediately, without prior notice or liability, for any reason whatsoever, including without limitation if you breach the Terms.</p>
+              <p class="terms-text animate-on-scroll">Upon termination, your right to use the Service will immediately cease. If you wish to terminate your account, you may simply discontinue using the Service or contact us to delete your account.</p>
+            </section>
+            
+            <!-- Section 9 -->
+            <section id="disclaimer" class="mb-5">
+              <h2 class="terms-section-title animate-on-scroll">9. Disclaimer of Warranties</h2>
+              <p class="terms-text animate-on-scroll">YOUR USE OF THE SERVICE IS AT YOUR SOLE RISK. THE SERVICE IS PROVIDED ON AN "AS IS" AND "AS AVAILABLE" BASIS. THE SERVICE IS PROVIDED WITHOUT WARRANTIES OF ANY KIND, WHETHER EXPRESS OR IMPLIED, INCLUDING, BUT NOT LIMITED TO, IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, NON-INFRINGEMENT OR COURSE OF PERFORMANCE.</p>
+              <p class="terms-text animate-on-scroll">JobPortal, its subsidiaries, affiliates, and its licensors do not warrant that:</p>
+              <ul class="terms-list animate-on-scroll">
+                <li>The Service will function uninterrupted, secure or available at any particular time or location</li>
+                <li>Any errors or defects will be corrected</li>
+                <li>The Service is free of viruses or other harmful components</li>
+                <li>The results of using the Service will meet your requirements</li>
+              </ul>
+            </section>
+            
+            <!-- Section 10 -->
+            <section id="limitation" class="mb-5">
+              <h2 class="terms-section-title animate-on-scroll">10. Limitation of Liability</h2>
+              <p class="terms-text animate-on-scroll">IN NO EVENT SHALL JOBPORTAL, NOR ITS DIRECTORS, EMPLOYEES, PARTNERS, AGENTS, SUPPLIERS, OR AFFILIATES, BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL OR PUNITIVE DAMAGES, INCLUDING WITHOUT LIMITATION, LOSS OF PROFITS, DATA, USE, GOODWILL, OR OTHER INTANGIBLE LOSSES, RESULTING FROM:</p>
+              <ul class="terms-list animate-on-scroll">
+                <li>Your access to or use of or inability to access or use the Service</li>
+                <li>Any conduct or content of any third party on the Service</li>
+                <li>Any content obtained from the Service</li>
+                <li>Unauthorized access, use or alteration of your transmissions or content</li>
+              </ul>
+              <p class="terms-text animate-on-scroll">THIS LIMITATION OF LIABILITY SECTION APPLIES WHETHER THE ALLEGED LIABILITY IS BASED ON CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY, OR ANY OTHER BASIS, EVEN IF JOBPORTAL HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</p>
+            </section>
+            
+            <!-- Section 11 -->
+            <section id="governing-law" class="mb-5">
+              <h2 class="terms-section-title animate-on-scroll">11. Governing Law</h2>
+              <p class="terms-text animate-on-scroll">These Terms shall be governed and construed in accordance with the laws of the State of California, United States, without regard to its conflict of law provisions.</p>
+              <p class="terms-text animate-on-scroll">Our failure to enforce any right or provision of these Terms will not be considered a waiver of those rights. If any provision of these Terms is held to be invalid or unenforceable by a court, the remaining provisions of these Terms will remain in effect.</p>
+            </section>
+            
+            <!-- Section 12 -->
+            <section id="changes" class="mb-5">
+              <h2 class="terms-section-title animate-on-scroll">12. Changes to Terms</h2>
+              <p class="terms-text animate-on-scroll">We reserve the right, at our sole discretion, to modify or replace these Terms at any time. If a revision is material, we will try to provide at least 30 days' notice prior to any new terms taking effect. What constitutes a material change will be determined at our sole discretion.</p>
+              <p class="terms-text animate-on-scroll">By continuing to access or use our Service after those revisions become effective, you agree to be bound by the revised terms. If you do not agree to the new terms, please stop using the Service.</p>
+            </section>
+            
+            <!-- Section 13 -->
+            <section id="contact" class="mb-5">
+              <h2 class="terms-section-title animate-on-scroll">13. Contact Information</h2>
+              <p class="terms-text animate-on-scroll">If you have any questions about these Terms, please contact us:</p>
+              <div class="highlight-box animate-on-scroll">
+                <p><strong>JobPortal Legal Department</strong><br>
+                123 Business Ave, Suite 100<br>
+                San Francisco, CA 94107<br>
+                United States<br>
+                Email: legal@jobportal.com<br>
+                Phone: +1 (555) 123-4567</p>
+              </div>
+              <p class="terms-text animate-on-scroll">For general inquiries, please visit our <a href="contact.html">Contact Page</a>.</p>
+            </section>
+            
+            <!-- Acknowledgement -->
+            <div class="update-info animate-on-scroll">
+              <p>By using JobPortal, you acknowledge that you have read these Terms of Service, understand them, and agree to be bound by them. If you do not agree to these Terms, you should not use our Service.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact CTA -->
+  <section class="contact-terms-section">
+    <div class="container">
+      <div class="contact-terms-card animate-on-scroll">
+        <h2 class="mb-4">Questions About Our Terms?</h2>
+        <p class="mb-4">If you have any questions or concerns about our Terms of Service, our legal team is here to help.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+          <a href="contact.html" class="btn btn-primary btn-lg px-5">Contact Legal Team</a>
+          <a href="privacy.html" class="btn btn-outline-primary btn-lg px-5">View Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 col-md-6 mb-5">
+          <h5>JobPortal</h5>
+          <p class="mt-3">Connecting talented professionals with top employers worldwide. Find your perfect job match today.</p>
+          <div class="social-icons mt-4">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        
+        <div class="col-lg-2 col-md-6 mb-5">
+          <h5>Quick Links</h5>
+          <ul class="footer-links mt-3">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="find-job.html">Find Job</a></li>
+            <li><a href="employers.html">Employers</a></li>
+            <li><a href="candidates.html">Candidates</a></li>
+            <li><a href="blog.html">Blog</a></li>
+          </ul>
+        </div>
+        
+        <div class="col-lg-3 col-md-6 mb-5">
+          <h5>Resources</h5>
+          <ul class="footer-links mt-3">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+        
+        <div class="col-lg-3 col-md-6 mb-5">
+          <h5>Contact Us</h5>
+          <ul class="footer-links mt-3">
+            <li><i class="fas fa-map-marker-alt me-2"></i> 123 Business Ave, Suite 100</li>
+            <li><i class="fas fa-phone me-2"></i> +1 (555) 123-4567</li>
+            <li><i class="fas fa-envelope me-2"></i> info@jobportal.com</li>
+          </ul>
+          <div class="mt-4">
+            <h6>Subscribe to Newsletter</h6>
+            <div class="input-group mt-2">
+              <input type="email" class="form-control bg-dark border-dark" placeholder="Your email">
+              <button class="btn btn-primary" type="button">Subscribe</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="copyright">
+        <p>&copy; 2025 JobPortal. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Navbar scroll effect (یکسان با صفحات دیگر)
+    const navbar = document.querySelector('.navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Animate on scroll
+    const animateOnScroll = () => {
+      const elements = document.querySelectorAll('.animate-on-scroll');
+      
+      elements.forEach(element => {
+        const elementPosition = element.getBoundingClientRect().top;
+        const screenPosition = window.innerHeight / 1.2;
+        
+        if (elementPosition < screenPosition) {
+          element.classList.add('animated');
+        }
+      });
+    };
+    
+    window.addEventListener('scroll', animateOnScroll);
+    window.addEventListener('load', animateOnScroll);
+
+    // Terms navigation
+    document.addEventListener('DOMContentLoaded', function() {
+      const navLinks = document.querySelectorAll('.terms-nav a');
+      const sections = document.querySelectorAll('section[id]');
+      
+      // Highlight active section in sidebar
+      function highlightActiveSection() {
+        let scrollPosition = window.scrollY + 100;
+        
+        sections.forEach(section => {
+          const sectionTop = section.offsetTop;
+          const sectionHeight = section.clientHeight;
+          const sectionId = section.getAttribute('id');
+          
+          if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+            navLinks.forEach(link => {
+              link.classList.remove('active');
+              if (link.getAttribute('href') === `#${sectionId}`) {
+                link.classList.add('active');
+              }
+            });
+          }
+        });
+      }
+      
+      window.addEventListener('scroll', highlightActiveSection);
+      
+      // Smooth scroll for navigation links
+      navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          
+          const targetId = this.getAttribute('href');
+          const targetSection = document.querySelector(targetId);
+          
+          if (targetSection) {
+            // Update active link
+            navLinks.forEach(l => l.classList.remove('active'));
+            this.classList.add('active');
+            
+            // Smooth scroll to section
+            window.scrollTo({
+              top: targetSection.offsetTop - 80,
+              behavior: 'smooth'
+            });
+          }
+        });
+      });
+      
+      // Newsletter subscription
+      const newsletterBtn = document.querySelector('.footer .btn-primary');
+      newsletterBtn.addEventListener('click', function() {
+        const emailInput = this.closest('.input-group').querySelector('input[type="email"]');
+        if (emailInput.value.trim()) {
+          showToast('Thank you for subscribing to our newsletter!');
+          emailInput.value = '';
+        } else {
+          showToast('Please enter your email address.');
+        }
+      });
+    });
+    
+    // Toast notification function
+    function showToast(message) {
+      // Create toast element
+      const toast = document.createElement('div');
+      toast.className = 'toast-notification';
+      toast.innerHTML = `
+        <div class="toast-content">
+          <i class="fas fa-check-circle me-2"></i>
+          <span>${message}</span>
+        </div>
+      `;
+      
+      // Add styles
+      toast.style.position = 'fixed';
+      toast.style.bottom = '20px';
+      toast.style.right = '20px';
+      toast.style.backgroundColor = 'var(--primary-color)';
+      toast.style.color = 'white';
+      toast.style.padding = '15px 20px';
+      toast.style.borderRadius = 'var(--border-radius)';
+      toast.style.boxShadow = 'var(--box-shadow)';
+      toast.style.zIndex = '9999';
+      toast.style.transition = 'all 0.3s ease';
+      toast.style.transform = 'translateY(100px)';
+      toast.style.opacity = '0';
+      
+      // Add to body
+      document.body.appendChild(toast);
+      
+      // Animate in
+      setTimeout(() => {
+        toast.style.transform = 'translateY(0)';
+        toast.style.opacity = '1';
+      }, 10);
+      
+      // Remove after 3 seconds
+      setTimeout(() => {
+        toast.style.transform = 'translateY(100px)';
+        toast.style.opacity = '0';
+        setTimeout(() => {
+          document.body.removeChild(toast);
+        }, 300);
+      }, 3000);
+    }
+    
+    // Dropdown hover effect (یکسان با صفحات دیگر)
+    const dropdowns = document.querySelectorAll('.dropdown');
+    dropdowns.forEach(dropdown => {
+      dropdown.addEventListener('mouseenter', () => {
+        dropdown.querySelector('.dropdown-toggle').classList.add('show');
+        dropdown.querySelector('.dropdown-menu').classList.add('show');
+      });
+      
+      dropdown.addEventListener('mouseleave', () => {
+        dropdown.querySelector('.dropdown-toggle').classList.remove('show');
+        dropdown.querySelector('.dropdown-menu').classList.remove('show');
+      });
+    });
+  </script>
+</body>
+</html>

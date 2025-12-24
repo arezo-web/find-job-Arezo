@@ -1,0 +1,1333 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ - JobPortal</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #4a6cf7;
+      --primary-light: #eef1ff;
+      --secondary-color: #6c757d;
+      --accent-color: #20c997;
+      --dark-color: #1e1e2d;
+      --light-color: #f8f9fa;
+      --border-radius: 8px;
+      --box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+      --transition: all 0.3s ease;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #333;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+      background-color: #f9f9f9;
+    }
+    
+    /* Navbar Styling */
+    .navbar {
+      background-color: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+      padding: 15px 0;
+      transition: var(--transition);
+    }
+    
+    .navbar.scrolled {
+      padding: 10px 0;
+      background-color: rgba(255, 255, 255, 0.98) !important;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: var(--primary-color) !important;
+    }
+    
+    .navbar-brand span {
+      color: var(--accent-color);
+    }
+    
+    .navbar-nav .nav-link {
+      color: var(--dark-color) !important;
+      font-weight: 500;
+      margin: 0 8px;
+      padding: 8px 16px !important;
+      border-radius: var(--border-radius);
+      transition: var(--transition);
+    }
+    
+    .navbar-nav .nav-link:hover,
+    .navbar-nav .nav-link.active {
+      background-color: var(--primary-light);
+      color: var(--primary-color) !important;
+    }
+    
+    .dropdown-menu {
+      border: none;
+      box-shadow: var(--box-shadow);
+      border-radius: var(--border-radius);
+      padding: 10px 0;
+      margin-top: 10px;
+    }
+    
+    .dropdown-item {
+      padding: 10px 20px;
+      transition: var(--transition);
+    }
+    
+    .dropdown-item:hover {
+      background-color: var(--primary-light);
+      color: var(--primary-color);
+    }
+    
+    /* Page Header */
+    .page-header {
+      background: linear-gradient(135deg, rgba(74, 108, 247, 0.9) 0%, rgba(32, 201, 151, 0.85) 100%);
+      color: white;
+      padding: 120px 0 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .page-header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=2069') center/cover no-repeat;
+      opacity: 0.15;
+      z-index: 1;
+    }
+    
+    .page-header-content {
+      position: relative;
+      z-index: 2;
+    }
+    
+    .page-title {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+      animation: fadeInDown 1s;
+    }
+    
+    .page-subtitle {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      max-width: 700px;
+      margin: 0 auto;
+      animation: fadeInUp 1.2s;
+    }
+    
+    /* FAQ Section */
+    .faq-section {
+      padding: 80px 0;
+      background-color: white;
+    }
+    
+    .faq-categories {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: center;
+      margin-bottom: 50px;
+    }
+    
+    .faq-category-btn {
+      padding: 12px 25px;
+      background-color: var(--light-color);
+      border: 2px solid transparent;
+      border-radius: var(--border-radius);
+      font-weight: 600;
+      color: var(--dark-color);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    
+    .faq-category-btn:hover,
+    .faq-category-btn.active {
+      background-color: var(--primary-color);
+      color: white;
+      border-color: var(--primary-color);
+    }
+    
+    .faq-accordion {
+      margin-bottom: 30px;
+    }
+    
+    .faq-accordion .accordion-item {
+      border: none;
+      border-radius: var(--border-radius) !important;
+      margin-bottom: 15px;
+      box-shadow: var(--box-shadow);
+      overflow: hidden;
+    }
+    
+    .faq-accordion .accordion-button {
+      background-color: white;
+      color: var(--dark-color);
+      font-weight: 600;
+      font-size: 1.1rem;
+      padding: 20px 25px;
+      border: none;
+      box-shadow: none;
+      border-radius: var(--border-radius) !important;
+    }
+    
+    .faq-accordion .accordion-button:not(.collapsed) {
+      background-color: var(--primary-light);
+      color: var(--primary-color);
+      box-shadow: none;
+    }
+    
+    .faq-accordion .accordion-button::after {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%234a6cf7'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+      transform: scale(1.2);
+    }
+    
+    .faq-accordion .accordion-button:not(.collapsed)::after {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%234a6cf7'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+    }
+    
+    .faq-accordion .accordion-body {
+      padding: 20px 25px;
+      background-color: white;
+      color: var(--secondary-color);
+      line-height: 1.7;
+    }
+    
+    .faq-icon {
+      color: var(--primary-color);
+      margin-right: 10px;
+      font-size: 1.2rem;
+    }
+    
+    /* Search FAQ */
+    .faq-search-section {
+      padding: 60px 0;
+      background-color: var(--primary-light);
+    }
+    
+    .faq-search-card {
+      background-color: white;
+      border-radius: var(--border-radius);
+      padding: 40px;
+      box-shadow: var(--box-shadow);
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .search-container {
+      position: relative;
+      margin-top: 30px;
+    }
+    
+    .search-input {
+      width: 100%;
+      padding: 18px 25px;
+      border: 2px solid #ddd;
+      border-radius: var(--border-radius);
+      font-size: 1.1rem;
+      transition: var(--transition);
+      padding-right: 60px;
+    }
+    
+    .search-input:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(74, 108, 247, 0.1);
+    }
+    
+    .search-button {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--primary-color);
+      color: white;
+      border: none;
+      width: 45px;
+      height: 45px;
+      border-radius: var(--border-radius);
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    
+    .search-button:hover {
+      background-color: #3a5ce5;
+    }
+    
+    /* Contact CTA */
+    .contact-faq-section {
+      padding: 80px 0;
+      background-color: white;
+    }
+    
+    .contact-faq-card {
+      background: linear-gradient(to right, var(--primary-light), #e9f7ef);
+      border-radius: var(--border-radius);
+      padding: 60px;
+      text-align: center;
+    }
+    
+    /* Quick Links */
+    .quick-links-section {
+      padding: 80px 0;
+      background-color: var(--primary-light);
+    }
+    
+    .quick-link-card {
+      background-color: white;
+      padding: 30px;
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      text-align: center;
+      height: 100%;
+      transition: var(--transition);
+    }
+    
+    .quick-link-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    }
+    
+    .quick-link-icon {
+      width: 70px;
+      height: 70px;
+      line-height: 70px;
+      background-color: var(--primary-light);
+      color: var(--primary-color);
+      border-radius: 50%;
+      font-size: 28px;
+      margin: 0 auto 25px;
+      transition: var(--transition);
+    }
+    
+    .quick-link-card:hover .quick-link-icon {
+      background-color: var(--primary-color);
+      color: white;
+    }
+    
+    .quick-link-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 15px;
+      color: var(--dark-color);
+    }
+    
+    /* Footer */
+    .footer {
+      background-color: var(--dark-color);
+      color: #aaa;
+      padding: 70px 0 20px;
+    }
+    
+    .footer h5 {
+      color: white;
+      margin-bottom: 25px;
+      font-size: 1.2rem;
+    }
+    
+    .footer-links {
+      list-style: none;
+      padding-left: 0;
+    }
+    
+    .footer-links li {
+      margin-bottom: 12px;
+    }
+    
+    .footer-links a {
+      color: #aaa;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    
+    .footer-links a:hover {
+      color: white;
+      padding-left: 5px;
+    }
+    
+    .social-icons a {
+      display: inline-block;
+      width: 40px;
+      height: 40px;
+      line-height: 40px;
+      text-align: center;
+      background-color: rgba(255, 255, 255, 0.1);
+      color: white;
+      border-radius: 50%;
+      margin-right: 10px;
+      transition: var(--transition);
+    }
+    
+    .social-icons a:hover {
+      background-color: var(--primary-color);
+      transform: translateY(-5px);
+    }
+    
+    .copyright {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 20px;
+      margin-top: 50px;
+      text-align: center;
+      color: #888;
+    }
+    
+    /* Animations */
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: opacity 0.8s, transform 0.8s;
+    }
+    
+    .animate-on-scroll.animated {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    /* Responsive */
+    @media (max-width: 992px) {
+      .page-title {
+        font-size: 2.5rem;
+      }
+      
+      .navbar-nav {
+        text-align: center;
+        padding-top: 20px;
+      }
+      
+      .dropdown-menu {
+        text-align: center;
+      }
+      
+      .contact-faq-card {
+        padding: 40px 30px;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .page-title {
+        font-size: 2rem;
+      }
+      
+      .page-subtitle {
+        font-size: 1.1rem;
+      }
+      
+      .faq-category-btn {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+      }
+      
+      .faq-accordion .accordion-button {
+        padding: 15px 20px;
+        font-size: 1rem;
+      }
+      
+      .faq-search-card {
+        padding: 30px 20px;
+      }
+    }
+    
+    @media (max-width: 576px) {
+      .faq-categories {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .faq-category-btn {
+        width: 80%;
+        max-width: 250px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar (یکسان با صفحات دیگر) -->
+  <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Job<span>Portal</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="find-job.html">Find Job</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="employers.html">Employers</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="candidates.html">Candidates</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="blog.html">Blog</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown">Pages</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="about.html">About</a></li>
+              <li><a class="dropdown-item" href="pricing.html">Pricing</a></li>
+              <li><a class="dropdown-item active" href="faq.html">FAQ</a></li>
+              <li><a class="dropdown-item" href="terms.html">Terms</a></li>
+              <li><a class="dropdown-item" href="contact.html">Contact</a></li>
+            </ul>
+          </li>
+          <li class="nav-item ms-lg-3">
+            <a class="btn btn-primary" href="login.html">Login</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="container">
+      <div class="page-header-content">
+        <h1 class="page-title">Frequently Asked Questions</h1>
+        <p class="page-subtitle">Find answers to common questions about JobPortal. Can't find what you're looking for? Contact our support team.</p>
+        <div class="mt-4">
+          <a href="#search-faq" class="btn btn-light btn-lg px-4 me-3">Search Questions</a>
+          <a href="#contact" class="btn btn-outline-light btn-lg px-4">Contact Support</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Search FAQ -->
+  <section id="search-faq" class="faq-search-section">
+    <div class="container">
+      <div class="faq-search-card animate-on-scroll">
+        <h2 class="mb-4">Search Our FAQ</h2>
+        <p class="mb-0">Type your question or keyword below to find relevant answers quickly.</p>
+        <div class="search-container">
+          <input type="text" class="search-input" placeholder="What are you looking for?">
+          <button class="search-button">
+            <i class="fas fa-search"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Categories -->
+  <section class="faq-section">
+    <div class="container">
+      <div class="faq-categories">
+        <button class="faq-category-btn active" data-category="all">All Questions</button>
+        <button class="faq-category-btn" data-category="job-seeker">For Job Seekers</button>
+        <button class="faq-category-btn" data-category="employer">For Employers</button>
+        <button class="faq-category-btn" data-category="account">Account & Billing</button>
+        <button class="faq-category-btn" data-category="technical">Technical Support</button>
+      </div>
+      
+      <!-- For Job Seekers -->
+      <div class="faq-category" id="category-job-seeker">
+        <h3 class="mb-4"><i class="fas fa-user-tie faq-icon"></i> For Job Seekers</h3>
+        <div class="faq-accordion" id="faqJobSeeker">
+          <!-- FAQ Item 1 -->
+          <div class="accordion-item animate-on-scroll">
+            <h2 class="accordion-header" id="faqHeading1">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse1">
+                How do I create an effective profile on JobPortal?
+              </button>
+            </h2>
+            <div id="faqCollapse1" class="accordion-collapse collapse" data-bs-parent="#faqJobSeeker">
+              <div class="accordion-body">
+                <p>To create an effective profile:</p>
+                <ol>
+                  <li>Use a professional profile photo</li>
+                  <li>Write a compelling headline that summarizes your expertise</li>
+                  <li>Complete all sections including education, experience, and skills</li>
+                  <li>Add detailed descriptions of your responsibilities and achievements</li>
+                  <li>Include relevant keywords that employers might search for</li>
+                  <li>Upload your resume to make applying easier</li>
+                  <li>Ask colleagues for endorsements of your skills</li>
+                </ol>
+                <p>A complete profile increases your visibility to employers by up to 40%.</p>
+              </div>
+            </div>
+          </div>
+          
+          <!-- FAQ Item 2 -->
+          <div class="accordion-item animate-on-scroll">
+            <h2 class="accordion-header" id="faqHeading2">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse2">
+                How can I improve my chances of getting hired?
+              </button>
+            </h2>
+            <div id="faqCollapse2" class="accordion-collapse collapse" data-bs-parent="#faqJobSeeker">
+              <div class="accordion-body">
+                <p>Follow these tips to improve your hiring chances:</p>
+                <ul>
+                  <li><strong>Customize your applications:</strong> Tailor your resume and cover letter for each position</li>
+                  <li><strong>Use our resume builder:</strong> Create ATS-friendly resumes that pass automated screening</li>
+                  <li><strong>Set up job alerts:</strong> Be among the first to apply to new postings</li>
+                  <li><strong>Complete skill assessments:</strong> Showcase your abilities with verified skill badges</li>
+                  <li><strong>Network:</strong> Connect with recruiters and hiring managers in your industry</li>
+                  <li><strong>Follow up:</strong> Send a thank-you note after interviews</li>
+                  <li><strong>Be responsive:</strong> Check your messages and email regularly</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          
+          <!-- FAQ Item 3 -->
+          <div class="accordion-item animate-on-scroll">
+            <h2 class="accordion-header" id="faqHeading3">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse3">
+                How does the job matching algorithm work?
+              </button>
+            </h2>
+            <div id="faqCollapse3" class="accordion-collapse collapse" data-bs-parent="#faqJobSeeker">
+              <div class="accordion-body">
+                <p>Our AI-powered job matching algorithm considers multiple factors:</p>
+                <ul>
+                  <li><strong>Skills and experience:</strong> Matches your profile with job requirements</li>
+                  <li><strong>Location preferences:</strong> Considers your preferred work location (onsite, remote, hybrid)</li>
+                  <li><strong>Salary expectations:</strong> Aligns with the compensation range of the position</li>
+                  <li><strong>Company culture:</strong> Matches your values with company culture indicators</li>
+                  <li><strong>Career goals:</strong> Considers your stated career objectives</li>
+                  <li><strong>Application history:</strong> Learns from the types of jobs you apply to</li>
+                </ul>
+                <p>The algorithm improves over time as you interact with the platform. You can adjust your preferences in your account settings to refine your matches.</p>
+              </div>
+            </div>
+          </div>
+          
+          <!-- FAQ Item 4 -->
+          <div class="accordion-item animate-on-scroll">
+            <h2 class="accordion-header" id="faqHeading4">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse4">
+                Can I apply for jobs without creating an account?
+              </button>
+            </h2>
+            <div id="faqCollapse4" class="accordion-collapse collapse" data-bs-parent="#faqJobSeeker">
+              <div class="accordion-body">
+                <p>While you can browse job listings without an account, you need to create a free account to:</p>
+                <ul>
+                  <li>Submit job applications</li>
+                  <li>Save jobs to apply later</li>
+                  <li>Set up job alerts</li>
+                  <li>Upload your resume</li>
+                  <li>Track your applications</li>
+                  <li>Receive messages from employers</li>
+                  <li>Access career resources and tools</li>
+                </ul>
+                <p>Creating an account is completely free and only takes a few minutes. We recommend creating a profile to get the most out of JobPortal.</p>
+              </div>
+            </div>
+          </div>
+          
+          <!-- FAQ Item 5 -->
+          <div class="accordion-item animate-on-scroll">
+            <h2 class="accordion-header" id="faqHeading5">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse5">
+                How do I know if an employer has viewed my application?
+              </button>
+            </h2>
+            <div id="faqCollapse5" class="accordion-collapse collapse" data-bs-parent="#faqJobSeeker">
+              <div class="accordion-body">
+                <p>With a JobPortal account, you can track your applications in real-time:</p>
+                <ul>
+                  <li><strong>Application Status:</strong> Check the status of each application (Submitted, Viewed, In Review, Interview Scheduled, etc.)</li>
+                  <li><strong>Notifications:</strong> Receive email notifications when your application status changes</li>
+                  <li><strong>Dashboard:</strong> View all your applications in your personal dashboard</li>
+                  <li><strong>Profile Views:</strong> See which employers have viewed your profile</li>
+                </ul>
+                <p>For Premium members, we provide additional insights including:</p>
+                <ul>
+                  <li>How your application ranks compared to other applicants</li>
+                  <li>Estimated response times based on the employer's history</li>
+                  <li>Personalized follow-up recommendations</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- For Employers -->
+      <div class="faq-category" id="category-employer" style="display: none;">
+        <h3 class="mb-4"><i class="fas fa-building faq-icon"></i> For Employers</h3>
+        <div class="faq-accordion" id="faqEmployer">
+          <!-- FAQ Item 6 -->
+          <div class="accordion-item animate-on-scroll">
+            <h2 class="accordion-header" id="faqHeading6">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse6">
+                How do I post a job on JobPortal?
+              </button>
+            </h2>
+            <div id="faqCollapse6" class="accordion-collapse collapse" data-bs-parent="#faqEmployer">
+              <div class="accordion-body">
+                <p>Posting a job on JobPortal is simple:</p>
+                <ol>
+                  <li>Create an employer account or log in to your existing account</li>
+                  <li>Click "Post a Job" from your dashboard</li>
+                  <li>Fill in the job details (title, description, requirements, location, etc.)</li>
+                  <li>Set your budget and choose any premium features</li>
+                  <li>Preview your job posting</li>
+                  <li>Submit for review (most jobs are approved within 24 hours)</li>
+                </ol>
+                <p>Tips for effective job postings:</p>
+                <ul>
+                  <li>Use clear, specific job titles</li>
+                  <li>Include salary ranges to attract more applicants</li>
+                  <li>Highlight your company culture and benefits</li>
+                  <li>Use our templates to create comprehensive job descriptions</li>
+                  <li>Set realistic requirements to avoid filtering out good candidates</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          
+          <!-- FAQ Item 7 -->
+          <div class="accordion-item animate-on-scroll">
+            <h2 class="accordion-header" id="faqHeading7">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse7">
+                How can I attract better candidates?
+              </button>
+            </h2>
+            <div id="faqCollapse7" class="accordion-collapse collapse" data-bs-parent="#faqEmployer">
+              <div class="accordion-body">
+                <p>To attract top talent on JobPortal:</p>
+                <ul>
+                  <li><strong>Complete your company profile:</strong> Showcase your culture, values, and benefits</li>
+                  <li><strong>Use our premium features:</strong> Promote your job postings to reach more candidates</li>
+                  <li><strong>Be transparent about compensation:</strong> Jobs with salary ranges receive 50% more applications</li>
+                  <li><strong>Respond quickly to applicants:</strong> Candidates appreciate timely communication</li>
+                  <li><strong>Use video:</strong> Add video job descriptions or company culture videos</li>
+                  <li><strong>Highlight remote work options:</strong> Remote positions attract 3x more applicants</li>
+                  <li><strong>Use our AI matching:</strong> Let our algorithm find the best candidates for your role</li>
+                </ul>
+                <p>Our data shows that complete company profiles receive 75% more quality applications.</p>
+              </div>
+            </div>
+          </div>
+          
+          <!-- FAQ Item 8 -->
+          <div class="accordion-item animate-on-scroll">
+            <h2 class="accordion-header" id="faqHeading8">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse8">
+                What screening tools are available for employers?
+              </button>
+            </h2>
+            <div id="faqCollapse8" class="accordion-collapse collapse" data-bs-parent="#faqEmployer">
+              <div class="accordion-body">
+                <p>JobPortal offers several screening tools to help you find the right candidates:</p>
+                <ul>
+                  <li><strong>AI-powered candidate matching:</strong> Our algorithm ranks candidates based on job requirements</li>
+                  <li><strong>Skill assessments:</strong> Create custom tests or use our pre-built assessments</li>
+                  <li><strong>Video screening:</strong> Send pre-recorded video interview questions</li>
+                  <li><strong>Background check integration:</strong> Seamlessly order background checks</li>
+                  <li><strong>Reference checking:</strong> Automated reference request system</li>
+                  <li><strong>Application questionnaires:</strong> Add custom questions to your application process</li>
+                  <li><strong>Candidate scorecards:</strong> Standardized evaluation tools for your hiring team</li>
+                </ul>
+                <p>These tools are available in our Professional and Enterprise plans. You can try them with a free 14-day trial.</p>
+              </div>
+            </div>
+          </div>
+          
+          <!-- FAQ Item 9 -->
+          <div class="accordion-item animate-on-scroll">
+            <h2 class="accordion-header" id="faqHeading9">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse9">
+                Can I search for candidates without posting a job?
+              </button>
+            </h2>
+            <div id="faqCollapse9" class="accordion-collapse collapse" data-bs-parent="#faqEmployer">
+              <div class="accordion-body">
+                <p>Yes! With our candidate search feature, you can:</p>
+                <ul>
+                  <li>Search our database of active job seekers</li>
+                  <li>Filter by skills, experience, location, education, and more</li>
+                  <li>Save searches and set up alerts for new candidates</li>
+                  <li>View candidate profiles (with their consent)</li>
+                  <li>Contact candidates directly through our messaging system</li>
+                </ul>
+                <p>Candidate search is available in all paid employer plans. The number of candidate profiles you can view and contact depends on your plan:</p>
+                <ul>
+                  <li><strong>Starter:</strong> 50 candidate views/month</li>
+                  <li><strong>Professional:</strong> 200 candidate views/month</li>
+                  <li><strong>Enterprise:</strong> Unlimited candidate views</li>
+                </ul>
+                <p>All candidate contact is managed through our platform to protect privacy and ensure professional communication.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Account & Billing -->
+      <div class="faq-category" id="category-account" style="display: none;">
+        <h3 class="mb-4"><i class="fas fa-credit-card faq-icon"></i> Account & Billing</h3>
+        <div class="faq-accordion" id="faqAccount">
+          <!-- FAQ Item 10 -->
+          <div class="accordion-item animate-on-scroll">
+            <h2 class="accordion-header" id="faqHeading10">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse10">
+                How do I cancel my subscription?
+              </button>
+            </h2>
+            <div id="faqCollapse10" class="accordion-collapse collapse" data-bs-parent="#faqAccount">
+              <div class="accordion-body">
+                <p>You can cancel your subscription at any time:</p>
+                <ol>
+                  <li>Log in to your account</li>
+                  <li>Go to Account Settings > Billing</li>
+                  <li>Click "Cancel Subscription"</li>
+                  <li>Follow the prompts to confirm cancellation</li>
+                </ol>
+                <p>Important notes about cancellation:</p>
+                <ul>
+                  <li>You'll continue to have access to your plan's features until the end of your billing period</li>
+                  <li>We don't charge cancellation fees</li>
+                  <li>You can restart your subscription at any time</li>
+                  <li>If you cancel during a free trial, you won't be charged</li>
+                  <li>Annual plan cancellations are refunded on a prorated basis</li>
+                </ul>
+                <p>If you need help cancelling, contact our support team for assistance.</p>
+              </div>
+            </div>
+          </div>
+          
+          <!-- FAQ Item 11 -->
+          <div class="accordion-item animate-on-scroll">
+            <h2 class="accordion-header" id="faqHeading11">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse11">
+                What payment methods do you accept?
+              </button>
+            </h2>
+            <div id="faqCollapse11" class="accordion-collapse collapse" data-bs-parent="#faqAccount">
+              <div class="accordion-body">
+                <p>We accept the following payment methods:</p>
+                <ul>
+                  <li><strong>Credit/Debit Cards:</strong> Visa, MasterCard, American Express, Discover</li>
+                  <li><strong>Digital Wallets:</strong> PayPal, Apple Pay, Google Pay</li>
+                  <li><strong>Bank Transfer:</strong> Available for annual plans and enterprise contracts</li>
+                  <li><strong>Invoicing:</strong> Available for enterprise customers with annual contracts</li>
+                </ul>
+                <p>All payments are processed securely through our PCI-compliant payment processor. We never store your full credit card information on our servers.</p>
+                <p>For international customers, payments are converted to your local currency at the current exchange rate. Some banks may charge foreign transaction fees.</p>
+              </div>
+            </div>
+          </div>
+          
+          <!-- FAQ Item 12 -->
+          <div class="accordion-item animate-on-scroll">
+            <h2 class="accordion-header" id="faqHeading12">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse12">
+                Can I upgrade or downgrade my plan?
+              </button>
+            </h2>
+            <div id="faqCollapse12" class="accordion-collapse collapse" data-bs-parent="#faqAccount">
+              <div class="accordion-body">
+                <p>Yes, you can change your plan at any time:</p>
+                <ul>
+                  <li><strong>Upgrading:</strong> When you upgrade, you get immediate access to the new features. You'll be charged the prorated difference for the remainder of your billing cycle.</li>
+                  <li><strong>Downgrading:</strong> When you downgrade, the changes take effect at the start of your next billing cycle. You'll continue to have access to your current plan's features until then.</li>
+                </ul>
+                <p>To change your plan:</p>
+                <ol>
+                  <li>Log in to your account</li>
+                  <li>Go to Account Settings > Billing</li>
+                  <li>Click "Change Plan"</li>
+                  <li>Select your new plan and confirm</li>
+                </ol>
+                <p>If you're on an annual plan and want to switch to monthly (or vice versa), contact our support team for assistance with the transition.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Technical Support -->
+      <div class="faq-category" id="category-technical" style="display: none;">
+        <h3 class="mb-4"><i class="fas fa-laptop faq-icon"></i> Technical Support</h3>
+        <div class="faq-accordion" id="faqTechnical">
+          <!-- FAQ Item 13 -->
+          <div class="accordion-item animate-on-scroll">
+            <h2 class="accordion-header" id="faqHeading13">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse13">
+                The website/app is not working properly. What should I do?
+              </button>
+            </h2>
+            <div id="faqCollapse13" class="accordion-collapse collapse" data-bs-parent="#faqTechnical">
+              <div class="accordion-body">
+                <p>If you're experiencing technical issues, try these troubleshooting steps:</p>
+                <ol>
+                  <li><strong>Refresh the page:</strong> Sometimes a simple refresh solves the problem</li>
+                  <li><strong>Clear your browser cache:</strong> Old cached files can cause issues
+                    <ul>
+                      <li>Chrome: Ctrl+Shift+Delete (Windows) or Cmd+Shift+Delete (Mac)</li>
+                      <li>Firefox: Ctrl+Shift+Delete (Windows) or Cmd+Shift+Delete (Mac)</li>
+                      <li>Safari: Safari > Clear History and Website Data</li>
+                    </ul>
+                  </li>
+                  <li><strong>Try a different browser:</strong> Test if the issue is browser-specific</li>
+                  <li><strong>Check your internet connection:</strong> Ensure you have a stable connection</li>
+                  <li><strong>Disable browser extensions:</strong> Some extensions can interfere with website functionality</li>
+                  <li><strong>Update your browser:</strong> Make sure you're using the latest version</li>
+                  <li><strong>Try incognito/private mode:</strong> This disables extensions and clears session data</li>
+                </ol>
+                <p>If the problem persists:</p>
+                <ul>
+                  <li>Take a screenshot of the error message</li>
+                  <li>Note what you were doing when the error occurred</li>
+                  <li>Contact our support team with these details</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          
+          <!-- FAQ Item 14 -->
+          <div class="accordion-item animate-on-scroll">
+            <h2 class="accordion-header" id="faqHeading14">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse14">
+                How do I reset my password?
+              </button>
+            </h2>
+            <div id="faqCollapse14" class="accordion-collapse collapse" data-bs-parent="#faqTechnical">
+              <div class="accordion-body">
+                <p>To reset your password:</p>
+                <ol>
+                  <li>Go to the login page</li>
+                  <li>Click "Forgot Password?"</li>
+                  <li>Enter the email address associated with your account</li>
+                  <li>Check your email for a password reset link</li>
+                  <li>Click the link and create a new password</li>
+                </ol>
+                <p>If you don't receive the password reset email:</p>
+                <ul>
+                  <li>Check your spam or junk folder</li>
+                  <li>Make sure you're checking the correct email address</li>
+                  <li>Add noreply@jobportal.com to your email whitelist</li>
+                  <li>Wait a few minutes (some email systems delay delivery)</li>
+                  <li>If you still don't receive it, request another reset</li>
+                </ul>
+                <p>For security reasons, password reset links expire after 24 hours. If your link has expired, you'll need to request a new one.</p>
+              </div>
+            </div>
+          </div>
+          
+          <!-- FAQ Item 15 -->
+          <div class="accordion-item animate-on-scroll">
+            <h2 class="accordion-header" id="faqHeading15">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse15">
+                Is there a mobile app for JobPortal?
+              </button>
+            </h2>
+            <div id="faqCollapse15" class="accordion-collapse collapse" data-bs-parent="#faqTechnical">
+              <div class="accordion-body">
+                <p>Yes! JobPortal has mobile apps for both iOS and Android:</p>
+                <div class="row mt-4">
+                  <div class="col-md-6">
+                    <div class="d-flex align-items-center mb-3">
+                      <i class="fab fa-apple fa-2x me-3"></i>
+                      <div>
+                        <h5>iOS App</h5>
+                        <p>Available on the App Store for iPhone and iPad</p>
+                        <a href="#" class="btn btn-outline-dark btn-sm">Download on App Store</a>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="d-flex align-items-center mb-3">
+                      <i class="fab fa-google-play fa-2x me-3"></i>
+                      <div>
+                        <h5>Android App</h5>
+                        <p>Available on Google Play for Android devices</p>
+                        <a href="#" class="btn btn-outline-dark btn-sm">Get it on Google Play</a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <p class="mt-3">App features include:</p>
+                <ul>
+                  <li>Job search and application</li>
+                  <li>Profile management</li>
+                  <li>Real-time notifications</li>
+                  <li>Messaging with employers/candidates</li>
+                  <li>Interview scheduling</li>
+                  <li>Application tracking</li>
+                </ul>
+                <p>The app is free to download and use with your JobPortal account.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Links -->
+  <section class="quick-links-section">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-lg-8 mx-auto text-center">
+          <h2 class="section-title animate-on-scroll">Quick Help Resources</h2>
+          <p class="section-subtitle animate-on-scroll">Additional resources to help you get the most out of JobPortal</p>
+        </div>
+      </div>
+      
+      <div class="row">
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="quick-link-card animate-on-scroll">
+            <div class="quick-link-icon">
+              <i class="fas fa-book"></i>
+            </div>
+            <h4 class="quick-link-title">Help Center</h4>
+            <p class="text-muted">Browse our comprehensive knowledge base with detailed guides and tutorials.</p>
+            <a href="help-center.html" class="btn btn-outline-primary">Visit Help Center</a>
+          </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="quick-link-card animate-on-scroll">
+            <div class="quick-link-icon">
+              <i class="fas fa-video"></i>
+            </div>
+            <h4 class="quick-link-title">Video Tutorials</h4>
+            <p class="text-muted">Watch step-by-step video guides on using JobPortal features effectively.</p>
+            <a href="tutorials.html" class="btn btn-outline-primary">Watch Tutorials</a>
+          </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="quick-link-card animate-on-scroll">
+            <div class="quick-link-icon">
+              <i class="fas fa-comments"></i>
+            </div>
+            <h4 class="quick-link-title">Community Forum</h4>
+            <p class="text-muted">Connect with other users, ask questions, and share tips in our community.</p>
+            <a href="community.html" class="btn btn-outline-primary">Join Community</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact CTA -->
+  <section id="contact" class="contact-faq-section">
+    <div class="container">
+      <div class="contact-faq-card animate-on-scroll">
+        <h2 class="mb-4">Still Have Questions?</h2>
+        <p class="mb-4">Our support team is here to help you. Contact us and we'll get back to you within 24 hours.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+          <a href="contact.html" class="btn btn-primary btn-lg px-5">Contact Support</a>
+          <a href="tel:+15551234567" class="btn btn-outline-primary btn-lg px-5"><i class="fas fa-phone me-2"></i> Call Us</a>
+          <a href="mailto:support@jobportal.com" class="btn btn-outline-primary btn-lg px-5"><i class="fas fa-envelope me-2"></i> Email Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 col-md-6 mb-5">
+          <h5>JobPortal</h5>
+          <p class="mt-3">Connecting talented professionals with top employers worldwide. Find your perfect job match today.</p>
+          <div class="social-icons mt-4">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        
+        <div class="col-lg-2 col-md-6 mb-5">
+          <h5>Quick Links</h5>
+          <ul class="footer-links mt-3">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="find-job.html">Find Job</a></li>
+            <li><a href="employers.html">Employers</a></li>
+            <li><a href="candidates.html">Candidates</a></li>
+            <li><a href="blog.html">Blog</a></li>
+          </ul>
+        </div>
+        
+        <div class="col-lg-3 col-md-6 mb-5">
+          <h5>Resources</h5>
+          <ul class="footer-links mt-3">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+        
+        <div class="col-lg-3 col-md-6 mb-5">
+          <h5>Contact Us</h5>
+          <ul class="footer-links mt-3">
+            <li><i class="fas fa-map-marker-alt me-2"></i> 123 Business Ave, Suite 100</li>
+            <li><i class="fas fa-phone me-2"></i> +1 (555) 123-4567</li>
+            <li><i class="fas fa-envelope me-2"></i> info@jobportal.com</li>
+          </ul>
+          <div class="mt-4">
+            <h6>Subscribe to Newsletter</h6>
+            <div class="input-group mt-2">
+              <input type="email" class="form-control bg-dark border-dark" placeholder="Your email">
+              <button class="btn btn-primary" type="button">Subscribe</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="copyright">
+        <p>&copy; 2025 JobPortal. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Navbar scroll effect (یکسان با صفحات دیگر)
+    const navbar = document.querySelector('.navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Animate on scroll
+    const animateOnScroll = () => {
+      const elements = document.querySelectorAll('.animate-on-scroll');
+      
+      elements.forEach(element => {
+        const elementPosition = element.getBoundingClientRect().top;
+        const screenPosition = window.innerHeight / 1.2;
+        
+        if (elementPosition < screenPosition) {
+          element.classList.add('animated');
+        }
+      });
+    };
+    
+    window.addEventListener('scroll', animateOnScroll);
+    window.addEventListener('load', animateOnScroll);
+
+    // FAQ Category Filtering
+    document.addEventListener('DOMContentLoaded', function() {
+      const categoryButtons = document.querySelectorAll('.faq-category-btn');
+      const faqCategories = document.querySelectorAll('.faq-category');
+      
+      categoryButtons.forEach(button => {
+        button.addEventListener('click', function() {
+          // Remove active class from all buttons
+          categoryButtons.forEach(btn => btn.classList.remove('active'));
+          
+          // Add active class to clicked button
+          this.classList.add('active');
+          
+          const category = this.getAttribute('data-category');
+          
+          // Hide all FAQ categories
+          faqCategories.forEach(cat => {
+            cat.style.display = 'none';
+          });
+          
+          // Show selected category or all
+          if (category === 'all') {
+            faqCategories.forEach(cat => {
+              cat.style.display = 'block';
+            });
+          } else {
+            const selectedCategory = document.getElementById(`category-${category}`);
+            if (selectedCategory) {
+              selectedCategory.style.display = 'block';
+            }
+          }
+          
+          // Scroll to FAQ section
+          document.querySelector('.faq-section').scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        });
+      });
+      
+      // FAQ Search functionality
+      const searchInput = document.querySelector('.search-input');
+      const searchButton = document.querySelector('.search-button');
+      const allFaqItems = document.querySelectorAll('.accordion-button');
+      
+      function performSearch() {
+        const searchTerm = searchInput.value.toLowerCase().trim();
+        
+        if (searchTerm === '') {
+          // Reset all items
+          allFaqItems.forEach(item => {
+            item.closest('.accordion-item').style.display = 'block';
+          });
+          return;
+        }
+        
+        let foundResults = false;
+        
+        allFaqItems.forEach(item => {
+          const question = item.textContent.toLowerCase();
+          const answer = item.nextElementSibling.textContent.toLowerCase();
+          
+          if (question.includes(searchTerm) || answer.includes(searchTerm)) {
+            item.closest('.accordion-item').style.display = 'block';
+            
+            // Auto-expand the accordion for search results
+            const collapseId = item.getAttribute('data-bs-target');
+            const collapseElement = document.querySelector(collapseId);
+            if (!collapseElement.classList.contains('show')) {
+              const bsCollapse = new bootstrap.Collapse(collapseElement);
+              bsCollapse.show();
+            }
+            
+            foundResults = true;
+          } else {
+            item.closest('.accordion-item').style.display = 'none';
+          }
+        });
+        
+        if (!foundResults) {
+          showToast('No results found for your search. Try different keywords.');
+        } else {
+          showToast(`Found results for "${searchTerm}"`);
+        }
+      }
+      
+      searchButton.addEventListener('click', performSearch);
+      
+      searchInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+          performSearch();
+        }
+      });
+      
+      // FAQ accordion animation
+      const faqItems = document.querySelectorAll('.accordion-item');
+      faqItems.forEach((item, index) => {
+        item.style.transitionDelay = `${index * 0.05}s`;
+      });
+      
+      // Newsletter subscription
+      const newsletterBtn = document.querySelector('.footer .btn-primary');
+      newsletterBtn.addEventListener('click', function() {
+        const emailInput = this.closest('.input-group').querySelector('input[type="email"]');
+        if (emailInput.value.trim()) {
+          showToast('Thank you for subscribing to our newsletter!');
+          emailInput.value = '';
+        } else {
+          showToast('Please enter your email address.');
+        }
+      });
+    });
+    
+    // Toast notification function
+    function showToast(message) {
+      // Create toast element
+      const toast = document.createElement('div');
+      toast.className = 'toast-notification';
+      toast.innerHTML = `
+        <div class="toast-content">
+          <i class="fas fa-info-circle me-2"></i>
+          <span>${message}</span>
+        </div>
+      `;
+      
+      // Add styles
+      toast.style.position = 'fixed';
+      toast.style.bottom = '20px';
+      toast.style.right = '20px';
+      toast.style.backgroundColor = 'var(--primary-color)';
+      toast.style.color = 'white';
+      toast.style.padding = '15px 20px';
+      toast.style.borderRadius = 'var(--border-radius)';
+      toast.style.boxShadow = 'var(--box-shadow)';
+      toast.style.zIndex = '9999';
+      toast.style.transition = 'all 0.3s ease';
+      toast.style.transform = 'translateY(100px)';
+      toast.style.opacity = '0';
+      
+      // Add to body
+      document.body.appendChild(toast);
+      
+      // Animate in
+      setTimeout(() => {
+        toast.style.transform = 'translateY(0)';
+        toast.style.opacity = '1';
+      }, 10);
+      
+      // Remove after 3 seconds
+      setTimeout(() => {
+        toast.style.transform = 'translateY(100px)';
+        toast.style.opacity = '0';
+        setTimeout(() => {
+          document.body.removeChild(toast);
+        }, 300);
+      }, 3000);
+    }
+    
+    // Dropdown hover effect (یکسان با صفحات دیگر)
+    const dropdowns = document.querySelectorAll('.dropdown');
+    dropdowns.forEach(dropdown => {
+      dropdown.addEventListener('mouseenter', () => {
+        dropdown.querySelector('.dropdown-toggle').classList.add('show');
+        dropdown.querySelector('.dropdown-menu').classList.add('show');
+      });
+      
+      dropdown.addEventListener('mouseleave', () => {
+        dropdown.querySelector('.dropdown-toggle').classList.remove('show');
+        dropdown.querySelector('.dropdown-menu').classList.remove('show');
+      });
+    });
+  </script>
+</body>
+</html>

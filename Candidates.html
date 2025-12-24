@@ -1,0 +1,1201 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Candidates - JobPortal</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #4a6cf7;
+      --primary-light: #eef1ff;
+      --secondary-color: #6c757d;
+      --accent-color: #20c997;
+      --dark-color: #1e1e2d;
+      --light-color: #f8f9fa;
+      --border-radius: 8px;
+      --box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+      --transition: all 0.3s ease;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #333;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+      background-color: #f9f9f9;
+    }
+    
+    /* Navbar Styling */
+    .navbar {
+      background-color: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+      padding: 15px 0;
+      transition: var(--transition);
+    }
+    
+    .navbar.scrolled {
+      padding: 10px 0;
+      background-color: rgba(255, 255, 255, 0.98) !important;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: var(--primary-color) !important;
+    }
+    
+    .navbar-brand span {
+      color: var(--accent-color);
+    }
+    
+    .navbar-nav .nav-link {
+      color: var(--dark-color) !important;
+      font-weight: 500;
+      margin: 0 8px;
+      padding: 8px 16px !important;
+      border-radius: var(--border-radius);
+      transition: var(--transition);
+    }
+    
+    .navbar-nav .nav-link:hover,
+    .navbar-nav .nav-link.active {
+      background-color: var(--primary-light);
+      color: var(--primary-color) !important;
+    }
+    
+    .dropdown-menu {
+      border: none;
+      box-shadow: var(--box-shadow);
+      border-radius: var(--border-radius);
+      padding: 10px 0;
+      margin-top: 10px;
+    }
+    
+    .dropdown-item {
+      padding: 10px 20px;
+      transition: var(--transition);
+    }
+    
+    .dropdown-item:hover {
+      background-color: var(--primary-light);
+      color: var(--primary-color);
+    }
+    
+    /* Page Header */
+    .page-header {
+      background: linear-gradient(135deg, rgba(74, 108, 247, 0.9) 0%, rgba(32, 201, 151, 0.85) 100%);
+      color: white;
+      padding: 120px 0 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .page-header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=2070') center/cover no-repeat;
+      opacity: 0.15;
+      z-index: 1;
+    }
+    
+    .page-header-content {
+      position: relative;
+      z-index: 2;
+    }
+    
+    .page-title {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+      animation: fadeInDown 1s;
+    }
+    
+    .page-subtitle {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      max-width: 700px;
+      margin: 0 auto;
+      animation: fadeInUp 1.2s;
+    }
+    
+    /* Features for Candidates */
+    .features-section {
+      padding: 80px 0;
+      background-color: white;
+    }
+    
+    .feature-card-candidate {
+      text-align: center;
+      padding: 40px 30px;
+      border-radius: var(--border-radius);
+      transition: var(--transition);
+      height: 100%;
+      background-color: var(--light-color);
+      border: 1px solid transparent;
+    }
+    
+    .feature-card-candidate:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--box-shadow);
+      border-color: var(--primary-light);
+    }
+    
+    .feature-icon-candidate {
+      width: 80px;
+      height: 80px;
+      line-height: 80px;
+      background-color: var(--primary-light);
+      color: var(--primary-color);
+      border-radius: 50%;
+      font-size: 32px;
+      margin: 0 auto 25px;
+      transition: var(--transition);
+    }
+    
+    .feature-card-candidate:hover .feature-icon-candidate {
+      background-color: var(--primary-color);
+      color: white;
+    }
+    
+    .feature-title-candidate {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 15px;
+      color: var(--dark-color);
+    }
+    
+    /* How It Works for Candidates */
+    .how-it-works-section {
+      padding: 80px 0;
+      background-color: var(--primary-light);
+    }
+    
+    .step-card-candidate {
+      background-color: white;
+      padding: 40px 30px;
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      text-align: center;
+      position: relative;
+      height: 100%;
+    }
+    
+    .step-number-candidate {
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 50px;
+      height: 50px;
+      line-height: 50px;
+      background-color: var(--primary-color);
+      color: white;
+      border-radius: 50%;
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+    
+    /* Candidate Profiles */
+    .candidates-section {
+      padding: 80px 0;
+      background-color: white;
+    }
+    
+    .candidate-card {
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      overflow: hidden;
+      transition: var(--transition);
+      background-color: white;
+      height: 100%;
+    }
+    
+    .candidate-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    }
+    
+    .candidate-header {
+      position: relative;
+      padding: 30px 20px 60px;
+      background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+      text-align: center;
+    }
+    
+    .candidate-img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid white;
+      margin: 0 auto 20px;
+    }
+    
+    .candidate-name {
+      color: white;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+    
+    .candidate-title {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 1rem;
+    }
+    
+    .candidate-body {
+      padding: 30px 25px;
+    }
+    
+    .candidate-skills {
+      margin-bottom: 25px;
+    }
+    
+    .skill-tag-candidate {
+      display: inline-block;
+      background-color: var(--primary-light);
+      color: var(--primary-color);
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      margin-right: 8px;
+      margin-bottom: 10px;
+    }
+    
+    .candidate-info {
+      margin-bottom: 20px;
+    }
+    
+    .info-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    
+    .info-icon {
+      width: 30px;
+      color: var(--primary-color);
+      font-size: 1.1rem;
+    }
+    
+    /* Testimonials for Candidates */
+    .testimonials-candidate-section {
+      padding: 80px 0;
+      background-color: var(--primary-light);
+    }
+    
+    .testimonial-card-candidate {
+      background-color: white;
+      padding: 30px;
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      position: relative;
+      margin-top: 50px;
+    }
+    
+    .testimonial-card-candidate::before {
+      content: "\201C";
+      font-size: 5rem;
+      color: var(--primary-color);
+      opacity: 0.1;
+      position: absolute;
+      top: -20px;
+      left: 20px;
+    }
+    
+    /* Job Categories */
+    .categories-section {
+      padding: 80px 0;
+      background-color: white;
+    }
+    
+    .category-card {
+      display: block;
+      background-color: var(--light-color);
+      padding: 30px 20px;
+      border-radius: var(--border-radius);
+      text-align: center;
+      transition: var(--transition);
+      text-decoration: none;
+      color: inherit;
+      border: 2px solid transparent;
+    }
+    
+    .category-card:hover {
+      background-color: var(--primary-light);
+      border-color: var(--primary-color);
+      transform: translateY(-5px);
+      color: var(--primary-color);
+    }
+    
+    .category-icon {
+      font-size: 2.5rem;
+      color: var(--primary-color);
+      margin-bottom: 20px;
+    }
+    
+    /* CTA Section */
+    .cta-section-candidate {
+      padding: 80px 0;
+      background: linear-gradient(135deg, rgba(74, 108, 247, 0.9) 0%, rgba(32, 201, 151, 0.85) 100%);
+      color: white;
+      text-align: center;
+    }
+    
+    .cta-title-candidate {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    
+    /* Resume Builder CTA */
+    .resume-builder-section {
+      padding: 80px 0;
+      background-color: white;
+    }
+    
+    .resume-builder-card {
+      background: linear-gradient(to right, var(--primary-light), #e9f7ef);
+      border-radius: var(--border-radius);
+      padding: 60px;
+      text-align: center;
+    }
+    
+    /* Footer */
+    .footer {
+      background-color: var(--dark-color);
+      color: #aaa;
+      padding: 70px 0 20px;
+    }
+    
+    .footer h5 {
+      color: white;
+      margin-bottom: 25px;
+      font-size: 1.2rem;
+    }
+    
+    .footer-links {
+      list-style: none;
+      padding-left: 0;
+    }
+    
+    .footer-links li {
+      margin-bottom: 12px;
+    }
+    
+    .footer-links a {
+      color: #aaa;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    
+    .footer-links a:hover {
+      color: white;
+      padding-left: 5px;
+    }
+    
+    .social-icons a {
+      display: inline-block;
+      width: 40px;
+      height: 40px;
+      line-height: 40px;
+      text-align: center;
+      background-color: rgba(255, 255, 255, 0.1);
+      color: white;
+      border-radius: 50%;
+      margin-right: 10px;
+      transition: var(--transition);
+    }
+    
+    .social-icons a:hover {
+      background-color: var(--primary-color);
+      transform: translateY(-5px);
+    }
+    
+    .copyright {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 20px;
+      margin-top: 50px;
+      text-align: center;
+      color: #888;
+    }
+    
+    /* Animations */
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: opacity 0.8s, transform 0.8s;
+    }
+    
+    .animate-on-scroll.animated {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    /* Responsive */
+    @media (max-width: 992px) {
+      .page-title {
+        font-size: 2.5rem;
+      }
+      
+      .navbar-nav {
+        text-align: center;
+        padding-top: 20px;
+      }
+      
+      .dropdown-menu {
+        text-align: center;
+      }
+      
+      .cta-title-candidate {
+        font-size: 2rem;
+      }
+      
+      .resume-builder-card {
+        padding: 40px 30px;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .page-title {
+        font-size: 2rem;
+      }
+      
+      .page-subtitle {
+        font-size: 1.1rem;
+      }
+      
+      .candidate-img {
+        width: 100px;
+        height: 100px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar (یکسان با صفحات دیگر) -->
+  <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Job<span>Portal</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="find-job.html">Find Job</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="employers.html">Employers</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="candidates.html">Candidates</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="blog.html">Blog</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Pages</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="about.html">About</a></li>
+              <li><a class="dropdown-item" href="pricing.html">Pricing</a></li>
+              <li><a class="dropdown-item" href="faq.html">FAQ</a></li>
+              <li><a class="dropdown-item" href="terms.html">Terms</a></li>
+              <li><a class="dropdown-item" href="contact.html">Contact</a></li>
+            </ul>
+          </li>
+          <li class="nav-item ms-lg-3">
+            <a class="btn btn-primary" href="login.html">Login</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="container">
+      <div class="page-header-content">
+        <h1 class="page-title">Find Your Dream Job</h1>
+        <p class="page-subtitle">Create a standout profile, showcase your skills, and connect with top employers looking for talent like you. Your next career opportunity is waiting.</p>
+        <div class="mt-4">
+          <a href="#register" class="btn btn-light btn-lg px-4 me-3">Create Free Profile</a>
+          <a href="#candidates" class="btn btn-outline-light btn-lg px-4">Browse Jobs</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features for Candidates -->
+  <section class="features-section">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-lg-8 mx-auto text-center">
+          <h2 class="mb-3">Why Job Seekers Choose JobPortal</h2>
+          <p class="text-muted">Everything you need to advance your career in one place</p>
+        </div>
+      </div>
+      
+      <div class="row">
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="feature-card-candidate animate-on-scroll">
+            <div class="feature-icon-candidate">
+              <i class="fas fa-user-tie"></i>
+            </div>
+            <h3 class="feature-title-candidate">Professional Profile</h3>
+            <p class="text-muted">Create a comprehensive profile that showcases your skills, experience, and achievements to stand out to employers.</p>
+          </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="feature-card-candidate animate-on-scroll">
+            <div class="feature-icon-candidate">
+              <i class="fas fa-bullseye"></i>
+            </div>
+            <h3 class="feature-title-candidate">Smart Job Matching</h3>
+            <p class="text-muted">Our AI-powered algorithm matches you with relevant job opportunities based on your skills, experience, and preferences.</p>
+          </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="feature-card-candidate animate-on-scroll">
+            <div class="feature-icon-candidate">
+              <i class="fas fa-eye"></i>
+            </div>
+            <h3 class="feature-title-candidate">Visibility to Employers</h3>
+            <p class="text-muted">Get noticed by thousands of employers actively searching for candidates with your skills and experience.</p>
+          </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="feature-card-candidate animate-on-scroll">
+            <div class="feature-icon-candidate">
+              <i class="fas fa-file-alt"></i>
+            </div>
+            <h3 class="feature-title-candidate">Resume Builder</h3>
+            <p class="text-muted">Create professional resumes with our easy-to-use builder and templates designed to impress hiring managers.</p>
+          </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="feature-card-candidate animate-on-scroll">
+            <div class="feature-icon-candidate">
+              <i class="fas fa-bell"></i>
+            </div>
+            <h3 class="feature-title-candidate">Job Alerts</h3>
+            <p class="text-muted">Get instant notifications when new jobs matching your criteria are posted, so you never miss an opportunity.</p>
+          </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="feature-card-candidate animate-on-scroll">
+            <div class="feature-icon-candidate">
+              <i class="fas fa-chart-line"></i>
+            </div>
+            <h3 class="feature-title-candidate">Career Resources</h3>
+            <p class="text-muted">Access articles, guides, and tools to help you with interview preparation, salary negotiation, and career growth.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works for Candidates -->
+  <section class="how-it-works-section">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-lg-8 mx-auto text-center">
+          <h2 class="mb-3">How It Works for Job Seekers</h2>
+          <p class="text-muted">Get hired in 4 simple steps</p>
+        </div>
+      </div>
+      
+      <div class="row">
+        <div class="col-lg-3 col-md-6 mb-4">
+          <div class="step-card-candidate animate-on-scroll">
+            <div class="step-number-candidate">1</div>
+            <h4 class="mb-3">Create Profile</h4>
+            <p class="text-muted">Sign up and build your professional profile with your skills, experience, and career goals.</p>
+          </div>
+        </div>
+        
+        <div class="col-lg-3 col-md-6 mb-4">
+          <div class="step-card-candidate animate-on-scroll">
+            <div class="step-number-candidate">2</div>
+            <h4 class="mb-3">Search Jobs</h4>
+            <p class="text-muted">Browse thousands of job opportunities and use smart filters to find your perfect match.</p>
+          </div>
+        </div>
+        
+        <div class="col-lg-3 col-md-6 mb-4">
+          <div class="step-card-candidate animate-on-scroll">
+            <div class="step-number-candidate">3</div>
+            <h4 class="mb-3">Apply Easily</h4>
+            <p class="text-muted">Apply to jobs with one click using your profile or uploaded resume. Track all your applications.</p>
+          </div>
+        </div>
+        
+        <div class="col-lg-3 col-md-6 mb-4">
+          <div class="step-card-candidate animate-on-scroll">
+            <div class="step-number-candidate">4</div>
+            <h4 class="mb-3">Get Hired</h4>
+            <p class="text-muted">Connect with employers, schedule interviews, and receive job offers directly through the platform.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Candidates -->
+  <section id="candidates" class="candidates-section">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-lg-8 mx-auto text-center">
+          <h2 class="mb-3">Featured Candidates</h2>
+          <p class="text-muted">Top talent currently looking for new opportunities</p>
+        </div>
+      </div>
+      
+      <div class="row">
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="candidate-card animate-on-scroll">
+            <div class="candidate-header">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1974" class="candidate-img" alt="Candidate">
+              <h3 class="candidate-name">Alex Johnson</h3>
+              <p class="candidate-title">Senior Software Engineer</p>
+            </div>
+            <div class="candidate-body">
+              <div class="candidate-skills">
+                <span class="skill-tag-candidate">JavaScript</span>
+                <span class="skill-tag-candidate">React</span>
+                <span class="skill-tag-candidate">Node.js</span>
+                <span class="skill-tag-candidate">AWS</span>
+                <span class="skill-tag-candidate">TypeScript</span>
+              </div>
+              <div class="candidate-info">
+                <div class="info-item">
+                  <div class="info-icon">
+                    <i class="fas fa-briefcase"></i>
+                  </div>
+                  <div>
+                    <strong>Experience:</strong> 8+ Years
+                  </div>
+                </div>
+                <div class="info-item">
+                  <div class="info-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                  </div>
+                  <div>
+                    <strong>Location:</strong> San Francisco, CA
+                  </div>
+                </div>
+                <div class="info-item">
+                  <div class="info-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                  </div>
+                  <div>
+                    <strong>Education:</strong> MS Computer Science
+                  </div>
+                </div>
+              </div>
+              <p class="text-muted mb-4">Experienced full-stack developer with a passion for building scalable web applications and leading engineering teams.</p>
+              <a href="single-candidate.html" class="btn btn-primary w-100">View Profile</a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="candidate-card animate-on-scroll">
+            <div class="candidate-header">
+              <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?q=80&w=1887" class="candidate-img" alt="Candidate">
+              <h3 class="candidate-name">Sarah Williams</h3>
+              <p class="candidate-title">Marketing Director</p>
+            </div>
+            <div class="candidate-body">
+              <div class="candidate-skills">
+                <span class="skill-tag-candidate">Digital Marketing</span>
+                <span class="skill-tag-candidate">SEO</span>
+                <span class="skill-tag-candidate">Content Strategy</span>
+                <span class="skill-tag-candidate">Social Media</span>
+                <span class="skill-tag-candidate">Analytics</span>
+              </div>
+              <div class="candidate-info">
+                <div class="info-item">
+                  <div class="info-icon">
+                    <i class="fas fa-briefcase"></i>
+                  </div>
+                  <div>
+                    <strong>Experience:</strong> 10+ Years
+                  </div>
+                </div>
+                <div class="info-item">
+                  <div class="info-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                  </div>
+                  <div>
+                    <strong>Location:</strong> New York, NY
+                  </div>
+                </div>
+                <div class="info-item">
+                  <div class="info-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                  </div>
+                  <div>
+                    <strong>Education:</strong> MBA Marketing
+                  </div>
+                </div>
+              </div>
+              <p class="text-muted mb-4">Strategic marketing leader with proven success in building brands and driving growth through data-driven campaigns.</p>
+              <a href="single-candidate.html" class="btn btn-primary w-100">View Profile</a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="candidate-card animate-on-scroll">
+            <div class="candidate-header">
+              <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=2070" class="candidate-img" alt="Candidate">
+              <h3 class="candidate-name">Michael Chen</h3>
+              <p class="candidate-title">Product Manager</p>
+            </div>
+            <div class="candidate-body">
+              <div class="candidate-skills">
+                <span class="skill-tag-candidate">Product Strategy</span>
+                <span class="skill-tag-candidate">Agile</span>
+                <span class="skill-tag-candidate">User Research</span>
+                <span class="skill-tag-candidate">Roadmapping</span>
+                <span class="skill-tag-candidate">Data Analysis</span>
+              </div>
+              <div class="candidate-info">
+                <div class="info-item">
+                  <div class="info-icon">
+                    <i class="fas fa-briefcase"></i>
+                  </div>
+                  <div>
+                    <strong>Experience:</strong> 7+ Years
+                  </div>
+                </div>
+                <div class="info-item">
+                  <div class="info-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                  </div>
+                  <div>
+                    <strong>Location:</strong> Remote
+                  </div>
+                </div>
+                <div class="info-item">
+                  <div class="info-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                  </div>
+                  <div>
+                    <strong>Education:</strong> BS Computer Science
+                  </div>
+                </div>
+              </div>
+              <p class="text-muted mb-4">Product leader experienced in building user-centric products from conception to launch in fast-paced tech environments.</p>
+              <a href="single-candidate.html" class="btn btn-primary w-100">View Profile</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="text-center mt-5">
+        <a href="single-candidate.html" class="btn btn-outline-primary btn-lg px-5">Browse All Candidates</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Job Categories -->
+  <section class="categories-section">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-lg-8 mx-auto text-center">
+          <h2 class="mb-3">Popular Job Categories</h2>
+          <p class="text-muted">Find opportunities in your field of expertise</p>
+        </div>
+      </div>
+      
+      <div class="row">
+        <div class="col-lg-3 col-md-6 mb-4">
+          <a href="find-job.html?category=technology" class="category-card animate-on-scroll">
+            <div class="category-icon">
+              <i class="fas fa-laptop-code"></i>
+            </div>
+            <h4>Technology</h4>
+            <p class="text-muted mb-0">320+ Jobs</p>
+          </a>
+        </div>
+        
+        <div class="col-lg-3 col-md-6 mb-4">
+          <a href="find-job.html?category=marketing" class="category-card animate-on-scroll">
+            <div class="category-icon">
+              <i class="fas fa-chart-line"></i>
+            </div>
+            <h4>Marketing</h4>
+            <p class="text-muted mb-0">180+ Jobs</p>
+          </a>
+        </div>
+        
+        <div class="col-lg-3 col-md-6 mb-4">
+          <a href="find-job.html?category=finance" class="category-card animate-on-scroll">
+            <div class="category-icon">
+              <i class="fas fa-chart-pie"></i>
+            </div>
+            <h4>Finance</h4>
+            <p class="text-muted mb-0">150+ Jobs</p>
+          </a>
+        </div>
+        
+        <div class="col-lg-3 col-md-6 mb-4">
+          <a href="find-job.html?category=design" class="category-card animate-on-scroll">
+            <div class="category-icon">
+              <i class="fas fa-palette"></i>
+            </div>
+            <h4>Design</h4>
+            <p class="text-muted mb-0">120+ Jobs</p>
+          </a>
+        </div>
+        
+        <div class="col-lg-3 col-md-6 mb-4">
+          <a href="find-job.html?category=healthcare" class="category-card animate-on-scroll">
+            <div class="category-icon">
+              <i class="fas fa-heartbeat"></i>
+            </div>
+            <h4>Healthcare</h4>
+            <p class="text-muted mb-0">90+ Jobs</p>
+          </a>
+        </div>
+        
+        <div class="col-lg-3 col-md-6 mb-4">
+          <a href="find-job.html?category=education" class="category-card animate-on-scroll">
+            <div class="category-icon">
+              <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h4>Education</h4>
+            <p class="text-muted mb-0">75+ Jobs</p>
+          </a>
+        </div>
+        
+        <div class="col-lg-3 col-md-6 mb-4">
+          <a href="find-job.html?category=sales" class="category-card animate-on-scroll">
+            <div class="category-icon">
+              <i class="fas fa-handshake"></i>
+            </div>
+            <h4>Sales</h4>
+            <p class="text-muted mb-0">200+ Jobs</p>
+          </a>
+        </div>
+        
+        <div class="col-lg-3 col-md-6 mb-4">
+          <a href="find-job.html?category=engineering" class="category-card animate-on-scroll">
+            <div class="category-icon">
+              <i class="fas fa-cogs"></i>
+            </div>
+            <h4>Engineering</h4>
+            <p class="text-muted mb-0">140+ Jobs</p>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Resume Builder -->
+  <section class="resume-builder-section">
+    <div class="container">
+      <div class="resume-builder-card animate-on-scroll">
+        <h2 class="mb-4">Build a Professional Resume in Minutes</h2>
+        <p class="mb-4">Use our free resume builder with professionally designed templates that help you stand out to employers.</p>
+        <a href="resume-builder.html" class="btn btn-primary btn-lg px-5">Build Your Resume</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Candidate Testimonials -->
+  <section class="testimonials-candidate-section">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-lg-8 mx-auto text-center">
+          <h2 class="mb-3">Success Stories</h2>
+          <p class="text-muted">Hear from job seekers who found their dream jobs through JobPortal</p>
+        </div>
+      </div>
+      
+      <div class="row">
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="testimonial-card-candidate animate-on-scroll">
+            <p class="mb-4">"I found my ideal remote job within two weeks of creating my profile on JobPortal. The job matching algorithm connected me with opportunities I wouldn't have found otherwise."</p>
+            <div class="d-flex align-items-center">
+              <img style="height: 60px; border-radius: 6px; padding: 5px;" src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?q=80&w=2071" class="employer-logo" alt="Client">
+              <div>
+                <h5 class="mb-1">Emily Rodriguez</h5>
+                <p class="text-muted mb-0">UX Designer at DesignStudio</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="testimonial-card-candidate animate-on-scroll">
+            <p class="mb-4">"After being laid off, I was worried about finding a new position. JobPortal helped me connect with multiple employers, and I received three job offers within a month!"</p>
+            <div class="d-flex align-items-center">
+              <img style="height: 60px; padding: 3px;border-radius: 5px;" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1974" class="employer-logo" alt="Client">
+              <div>
+                <h5 class="mb-1">David Kim</h5>
+                <p class="text-muted mb-0">Senior Developer at TechCorp</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="testimonial-card-candidate animate-on-scroll">
+            <p class="mb-4">"The resume builder and career resources helped me prepare for interviews and negotiate a 25% higher salary than my previous role. Highly recommended!"</p>
+            <div class="d-flex align-items-center">
+              <img style="height: 60px;  border-radius: 6px; padding: 5px;" src="https://images.unsplash.com/photo-1544725176-7c40e5a71c5e?q=80&w=2067" class="employer-logo" alt="Client">
+              <div>
+                <h5 class="mb-1">Jessica Lee</h5>
+                <p class="text-muted mb-0">Marketing Manager at GrowthHackers</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section id="register" class="cta-section-candidate">
+    <div class="container">
+      <h2 class="cta-title-candidate">Ready to Advance Your Career?</h2>
+      <p class="mb-4">Join thousands of professionals who found their dream jobs through JobPortal</p>
+      <div class="d-flex flex-wrap justify-content-center gap-3">
+        <a href="register.html" class="btn btn-light btn-lg px-5">Create Free Profile</a>
+        <a href="find-job.html" class="btn btn-outline-light btn-lg px-5">Browse Jobs</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 col-md-6 mb-5">
+          <h5>JobPortal</h5>
+          <p class="mt-3">Connecting talented professionals with top employers worldwide. Find your perfect job match today.</p>
+          <div class="social-icons mt-4">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        
+        <div class="col-lg-2 col-md-6 mb-5">
+          <h5>Quick Links</h5>
+          <ul class="footer-links mt-3">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="find-job.html">Find Job</a></li>
+            <li><a href="employers.html">Employers</a></li>
+            <li><a href="candidates.html">Candidates</a></li>
+            <li><a href="blog.html">Blog</a></li>
+          </ul>
+        </div>
+        
+        <div class="col-lg-3 col-md-6 mb-5">
+          <h5>Resources</h5>
+          <ul class="footer-links mt-3">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+        
+        <div class="col-lg-3 col-md-6 mb-5">
+          <h5>Contact Us</h5>
+          <ul class="footer-links mt-3">
+            <li><i class="fas fa-map-marker-alt me-2"></i> 123 Business Ave, Suite 100</li>
+            <li><i class="fas fa-phone me-2"></i> +1 (555) 123-4567</li>
+            <li><i class="fas fa-envelope me-2"></i> info@jobportal.com</li>
+          </ul>
+          <div class="mt-4">
+            <h6>Subscribe to Newsletter</h6>
+            <div class="input-group mt-2">
+              <input type="email" class="form-control bg-dark border-dark" placeholder="Your email">
+              <button class="btn btn-primary" type="button">Subscribe</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="copyright">
+        <p>&copy; 2025 JobPortal. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Navbar scroll effect (یکسان با صفحات دیگر)
+    const navbar = document.querySelector('.navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Animate on scroll
+    const animateOnScroll = () => {
+      const elements = document.querySelectorAll('.animate-on-scroll');
+      
+      elements.forEach(element => {
+        const elementPosition = element.getBoundingClientRect().top;
+        const screenPosition = window.innerHeight / 1.2;
+        
+        if (elementPosition < screenPosition) {
+          element.classList.add('animated');
+        }
+      });
+    };
+    
+    window.addEventListener('scroll', animateOnScroll);
+    window.addEventListener('load', animateOnScroll);
+
+    // Category card hover effect
+    document.addEventListener('DOMContentLoaded', function() {
+      const categoryCards = document.querySelectorAll('.category-card');
+      
+      categoryCards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+          const icon = this.querySelector('.category-icon i');
+          icon.style.transform = 'scale(1.2)';
+          icon.style.transition = 'transform 0.3s ease';
+        });
+        
+        card.addEventListener('mouseleave', function() {
+          const icon = this.querySelector('.category-icon i');
+          icon.style.transform = 'scale(1)';
+        });
+      });
+      
+      // Candidate profile view count simulation
+      const viewProfileButtons = document.querySelectorAll('.candidate-card .btn-primary');
+      viewProfileButtons.forEach(button => {
+        button.addEventListener('click', function(e) {
+          e.preventDefault();
+          const candidateName = this.closest('.candidate-card').querySelector('.candidate-name').textContent;
+          showToast(`Viewing profile of ${candidateName}`);
+          
+          // In a real application, this would redirect to the candidate profile page
+          setTimeout(() => {
+            // window.location.href = 'single candidate .html';
+          }, 1000);
+        });
+      });
+    });
+    
+    // Toast notification function
+    function showToast(message) {
+      // Create toast element
+      const toast = document.createElement('div');
+      toast.className = 'toast-notification';
+      toast.innerHTML = `
+        <div class="toast-content">
+          <i class="fas fa-check-circle me-2"></i>
+          <span>${message}</span>
+        </div>
+      `;
+      
+      // Add styles
+      toast.style.position = 'fixed';
+      toast.style.bottom = '20px';
+      toast.style.right = '20px';
+      toast.style.backgroundColor = 'var(--primary-color)';
+      toast.style.color = 'white';
+      toast.style.padding = '15px 20px';
+      toast.style.borderRadius = 'var(--border-radius)';
+      toast.style.boxShadow = 'var(--box-shadow)';
+      toast.style.zIndex = '9999';
+      toast.style.transition = 'all 0.3s ease';
+      toast.style.transform = 'translateY(100px)';
+      toast.style.opacity = '0';
+      
+      // Add to body
+      document.body.appendChild(toast);
+      
+      // Animate in
+      setTimeout(() => {
+        toast.style.transform = 'translateY(0)';
+        toast.style.opacity = '1';
+      }, 10);
+      
+      // Remove after 3 seconds
+      setTimeout(() => {
+        toast.style.transform = 'translateY(100px)';
+        toast.style.opacity = '0';
+        setTimeout(() => {
+          document.body.removeChild(toast);
+        }, 300);
+      }, 3000);
+    }
+    
+    // Dropdown hover effect (یکسان با صفحات دیگر)
+    const dropdowns = document.querySelectorAll('.dropdown');
+    dropdowns.forEach(dropdown => {
+      dropdown.addEventListener('mouseenter', () => {
+        dropdown.querySelector('.dropdown-toggle').classList.add('show');
+        dropdown.querySelector('.dropdown-menu').classList.add('show');
+      });
+      
+      dropdown.addEventListener('mouseleave', () => {
+        dropdown.querySelector('.dropdown-toggle').classList.remove('show');
+        dropdown.querySelector('.dropdown-menu').classList.remove('show');
+      });
+    });
+  </script>
+</body>
+</html>

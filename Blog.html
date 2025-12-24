@@ -1,0 +1,1234 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog - JobPortal</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #4a6cf7;
+      --primary-light: #eef1ff;
+      --secondary-color: #6c757d;
+      --accent-color: #20c997;
+      --dark-color: #1e1e2d;
+      --light-color: #f8f9fa;
+      --border-radius: 8px;
+      --box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+      --transition: all 0.3s ease;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #333;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+      background-color: #f9f9f9;
+    }
+    
+    /* Navbar Styling */
+    .navbar {
+      background-color: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+      padding: 15px 0;
+      transition: var(--transition);
+    }
+    
+    .navbar.scrolled {
+      padding: 10px 0;
+      background-color: rgba(255, 255, 255, 0.98) !important;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: var(--primary-color) !important;
+    }
+    
+    .navbar-brand span {
+      color: var(--accent-color);
+    }
+    
+    .navbar-nav .nav-link {
+      color: var(--dark-color) !important;
+      font-weight: 500;
+      margin: 0 8px;
+      padding: 8px 16px !important;
+      border-radius: var(--border-radius);
+      transition: var(--transition);
+    }
+    
+    .navbar-nav .nav-link:hover,
+    .navbar-nav .nav-link.active {
+      background-color: var(--primary-light);
+      color: var(--primary-color) !important;
+    }
+    
+    .dropdown-menu {
+      border: none;
+      box-shadow: var(--box-shadow);
+      border-radius: var(--border-radius);
+      padding: 10px 0;
+      margin-top: 10px;
+    }
+    
+    .dropdown-item {
+      padding: 10px 20px;
+      transition: var(--transition);
+    }
+    
+    .dropdown-item:hover {
+      background-color: var(--primary-light);
+      color: var(--primary-color);
+    }
+    
+    /* Page Header */
+    .page-header {
+      background: linear-gradient(135deg, rgba(74, 108, 247, 0.9) 0%, rgba(32, 201, 151, 0.85) 100%);
+      color: white;
+      padding: 120px 0 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .page-header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://images.unsplash.com/photo-1499750310107-5fef28a66643?q=80&w=2070') center/cover no-repeat;
+      opacity: 0.15;
+      z-index: 1;
+    }
+    
+    .page-header-content {
+      position: relative;
+      z-index: 2;
+    }
+    
+    .page-title {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+      animation: fadeInDown 1s;
+    }
+    
+    .page-subtitle {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      max-width: 700px;
+      margin: 0 auto;
+      animation: fadeInUp 1.2s;
+    }
+    
+    /* Blog Content Section */
+    .blog-section {
+      padding: 80px 0;
+      background-color: white;
+    }
+    
+    /* Blog Cards */
+    .blog-card {
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      overflow: hidden;
+      transition: var(--transition);
+      background-color: white;
+      height: 100%;
+      margin-bottom: 30px;
+    }
+    
+    .blog-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    }
+    
+    .blog-card-img {
+      height: 250px;
+      width: 100%;
+      object-fit: cover;
+    }
+    
+    .blog-card-content {
+      padding: 30px;
+    }
+    
+    .blog-meta {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+      color: var(--secondary-color);
+      font-size: 0.9rem;
+    }
+    
+    .blog-meta-item {
+      display: flex;
+      align-items: center;
+      margin-right: 20px;
+    }
+    
+    .blog-meta-item i {
+      margin-right: 5px;
+      color: var(--primary-color);
+    }
+    
+    .blog-category {
+      display: inline-block;
+      background-color: var(--primary-light);
+      color: var(--primary-color);
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+    
+    .blog-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+      color: var(--dark-color);
+      line-height: 1.4;
+    }
+    
+    .blog-excerpt {
+      color: var(--secondary-color);
+      margin-bottom: 20px;
+      line-height: 1.7;
+    }
+    
+    .blog-read-more {
+      color: var(--primary-color);
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      transition: var(--transition);
+    }
+    
+    .blog-read-more:hover {
+      color: var(--accent-color);
+    }
+    
+    .blog-read-more i {
+      margin-left: 8px;
+      transition: var(--transition);
+    }
+    
+    .blog-read-more:hover i {
+      transform: translateX(5px);
+    }
+    
+    /* Featured Blog Post */
+    .featured-blog-card {
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--box-shadow);
+      background-color: white;
+      margin-bottom: 40px;
+    }
+    
+    .featured-blog-img {
+      height: 400px;
+      width: 100%;
+      object-fit: cover;
+    }
+    
+    .featured-blog-content {
+      padding: 40px;
+    }
+    
+    .featured-blog-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: var(--dark-color);
+    }
+    
+    /* Sidebar */
+    .sidebar {
+      padding-left: 30px;
+    }
+    
+    .sidebar-widget {
+      background-color: var(--light-color);
+      border-radius: var(--border-radius);
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: var(--box-shadow);
+    }
+    
+    .widget-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 25px;
+      color: var(--dark-color);
+      position: relative;
+      padding-bottom: 15px;
+    }
+    
+    .widget-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 50px;
+      height: 3px;
+      background-color: var(--primary-color);
+    }
+    
+    .search-widget {
+      position: relative;
+    }
+    
+    .search-input {
+      width: 100%;
+      padding: 15px 20px;
+      border: 1px solid #ddd;
+      border-radius: var(--border-radius);
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+    
+    .search-input:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(74, 108, 247, 0.1);
+    }
+    
+    .search-button {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--primary-color);
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    
+    .categories-list {
+      list-style: none;
+      padding-left: 0;
+    }
+    
+    .categories-list li {
+      padding: 12px 0;
+      border-bottom: 1px solid #eee;
+      transition: var(--transition);
+    }
+    
+    .categories-list li:last-child {
+      border-bottom: none;
+    }
+    
+    .categories-list li:hover {
+      padding-left: 10px;
+    }
+    
+    .categories-list a {
+      color: var(--dark-color);
+      text-decoration: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: var(--transition);
+    }
+    
+    .categories-list li:hover a {
+      color: var(--primary-color);
+    }
+    
+    .categories-count {
+      background-color: var(--primary-light);
+      color: var(--primary-color);
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    
+    .recent-posts-list {
+      list-style: none;
+      padding-left: 0;
+    }
+    
+    .recent-post-item {
+      display: flex;
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #eee;
+    }
+    
+    .recent-post-item:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+    
+    .recent-post-img {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: var(--border-radius);
+      margin-right: 15px;
+    }
+    
+    .recent-post-content h5 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      line-height: 1.4;
+    }
+    
+    .recent-post-content h5 a {
+      color: var(--dark-color);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    
+    .recent-post-content h5 a:hover {
+      color: var(--primary-color);
+    }
+    
+    .recent-post-date {
+      color: var(--secondary-color);
+      font-size: 0.85rem;
+    }
+    
+    .tags-widget {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    
+    .tag {
+      display: inline-block;
+      background-color: white;
+      color: var(--dark-color);
+      padding: 8px 15px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      text-decoration: none;
+      border: 1px solid #eee;
+      transition: var(--transition);
+    }
+    
+    .tag:hover {
+      background-color: var(--primary-color);
+      color: white;
+      border-color: var(--primary-color);
+    }
+    
+    /* Newsletter Widget */
+    .newsletter-widget {
+      background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+      color: white;
+    }
+    
+    .newsletter-widget .widget-title {
+      color: white;
+    }
+    
+    .newsletter-widget .widget-title::after {
+      background-color: white;
+    }
+    
+    .newsletter-form .form-control {
+      background-color: rgba(255, 255, 255, 0.9);
+      border: none;
+      margin-bottom: 15px;
+    }
+    
+    .newsletter-form .btn {
+      background-color: white;
+      color: var(--primary-color);
+      font-weight: 600;
+      width: 100%;
+    }
+    
+    /* Pagination */
+    .pagination-container {
+      margin-top: 50px;
+    }
+    
+    .page-link {
+      color: var(--primary-color);
+      border: 1px solid #dee2e6;
+      padding: 10px 18px;
+      margin: 0 5px;
+      border-radius: var(--border-radius);
+      transition: var(--transition);
+    }
+    
+    .page-link:hover {
+      background-color: var(--primary-light);
+      color: var(--primary-color);
+      border-color: var(--primary-light);
+    }
+    
+    .page-item.active .page-link {
+      background-color: var(--primary-color);
+      border-color: var(--primary-color);
+      color: white;
+    }
+    
+    /* CTA Section */
+    .cta-section-blog {
+      padding: 80px 0;
+      background-color: var(--primary-light);
+      text-align: center;
+    }
+    
+    .cta-title-blog {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: var(--dark-color);
+    }
+    
+    /* Footer */
+    .footer {
+      background-color: var(--dark-color);
+      color: #aaa;
+      padding: 70px 0 20px;
+    }
+    
+    .footer h5 {
+      color: white;
+      margin-bottom: 25px;
+      font-size: 1.2rem;
+    }
+    
+    .footer-links {
+      list-style: none;
+      padding-left: 0;
+    }
+    
+    .footer-links li {
+      margin-bottom: 12px;
+    }
+    
+    .footer-links a {
+      color: #aaa;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    
+    .footer-links a:hover {
+      color: white;
+      padding-left: 5px;
+    }
+    
+    .social-icons a {
+      display: inline-block;
+      width: 40px;
+      height: 40px;
+      line-height: 40px;
+      text-align: center;
+      background-color: rgba(255, 255, 255, 0.1);
+      color: white;
+      border-radius: 50%;
+      margin-right: 10px;
+      transition: var(--transition);
+    }
+    
+    .social-icons a:hover {
+      background-color: var(--primary-color);
+      transform: translateY(-5px);
+    }
+    
+    .copyright {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 20px;
+      margin-top: 50px;
+      text-align: center;
+      color: #888;
+    }
+    
+    /* Animations */
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: opacity 0.8s, transform 0.8s;
+    }
+    
+    .animate-on-scroll.animated {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    /* Responsive */
+    @media (max-width: 992px) {
+      .page-title {
+        font-size: 2.5rem;
+      }
+      
+      .navbar-nav {
+        text-align: center;
+        padding-top: 20px;
+      }
+      
+      .dropdown-menu {
+        text-align: center;
+      }
+      
+      .sidebar {
+        padding-left: 0;
+        margin-top: 50px;
+      }
+      
+      .featured-blog-title {
+        font-size: 1.8rem;
+      }
+      
+      .cta-title-blog {
+        font-size: 2rem;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .page-title {
+        font-size: 2rem;
+      }
+      
+      .page-subtitle {
+        font-size: 1.1rem;
+      }
+      
+      .featured-blog-img {
+        height: 250px;
+      }
+      
+      .featured-blog-content {
+        padding: 25px;
+      }
+      
+      .blog-card-img {
+        height: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar (یکسان با صفحات دیگر) -->
+  <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Job<span>Portal</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="find-job.html">Find Job</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="employers.html">Employers</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="candidates.html">Candidates</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="blog.html">Blog</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Pages</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="about.html">About</a></li>
+              <li><a class="dropdown-item" href="pricing.html">Pricing</a></li>
+              <li><a class="dropdown-item" href="faq.html">FAQ</a></li>
+              <li><a class="dropdown-item" href="terms.html">Terms</a></li>
+              <li><a class="dropdown-item" href="contact.html">Contact</a></li>
+            </ul>
+          </li>
+          <li class="nav-item ms-lg-3">
+            <a class="btn btn-primary" href="login.html">Login</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="container">
+      <div class="page-header-content">
+        <h1 class="page-title">Career Insights & Tips</h1>
+        <p class="page-subtitle">Explore our latest articles on job search strategies, career development, industry trends, and hiring insights to advance your career or grow your team.</p>
+        <div class="mt-4">
+          <a href="#featured" class="btn btn-light btn-lg px-4 me-3">Featured Articles</a>
+          <a href="#subscribe" class="btn btn-outline-light btn-lg px-4">Subscribe</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog Content -->
+  <section class="blog-section">
+    <div class="container">
+      <div class="row">
+        <!-- Main Content -->
+        <div class="col-lg-8">
+          <!-- Featured Blog Post -->
+          <div id="featured" class="featured-blog-card animate-on-scroll">
+            <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?q=80&w=2070" class="featured-blog-img" alt="Featured Blog">
+            <div class="featured-blog-content">
+              <span class="blog-category">Career Tips</span>
+              <h2 class="featured-blog-title">The Future of Remote Work: Trends and Predictions for 2025</h2>
+              <div class="blog-meta">
+                <div class="blog-meta-item">
+                  <i class="fas fa-user"></i>
+                  <span>By Sarah Johnson</span>
+                </div>
+                <div class="blog-meta-item">
+                  <i class="far fa-calendar"></i>
+                  <span>March 18, 2025</span>
+                </div>
+                <div class="blog-meta-item">
+                  <i class="far fa-clock"></i>
+                  <span>8 min read</span>
+                </div>
+              </div>
+              <p class="blog-excerpt">Explore how remote work is evolving beyond the pandemic response to become a permanent fixture in the global workforce. This article examines key trends, challenges, and opportunities for both employees and employers in the new era of flexible work arrangements.</p>
+              <a href="single-blog.html" class="blog-read-more">Read Full Article <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+          
+          <!-- Blog Posts Grid -->
+          <div class="row">
+            <!-- Blog Post 1 -->
+            <div class="col-md-6">
+              <div class="blog-card animate-on-scroll">
+                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=2070" class="blog-card-img" alt="Blog Post">
+                <div class="blog-card-content">
+                  <span class="blog-category">Interview Tips</span>
+                  <h3 class="blog-title">How to Ace Your Virtual Interview: A Complete Guide</h3>
+                  <div class="blog-meta">
+                    <div class="blog-meta-item">
+                      <i class="far fa-calendar"></i>
+                      <span>March 15, 2025</span>
+                    </div>
+                    <div class="blog-meta-item">
+                      <i class="far fa-clock"></i>
+                      <span>6 min read</span>
+                    </div>
+                  </div>
+                  <p class="blog-excerpt">Master the art of virtual interviews with our comprehensive guide covering preparation, technology setup, body language, and follow-up strategies.</p>
+                  <a href="single-blog.html" class="blog-read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Blog Post 2 -->
+            <div class="col-md-6">
+              <div class="blog-card animate-on-scroll">
+                <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=2070" class="blog-card-img" alt="Blog Post">
+                <div class="blog-card-content">
+                  <span class="blog-category">Resume Building</span>
+                  <h3 class="blog-title">Creating a Standout Tech Resume in 2025: What Employers Look For</h3>
+                  <div class="blog-meta">
+                    <div class="blog-meta-item">
+                      <i class="far fa-calendar"></i>
+                      <span>March 12, 2025</span>
+                    </div>
+                    <div class="blog-meta-item">
+                      <i class="far fa-clock"></i>
+                      <span>7 min read</span>
+                    </div>
+                  </div>
+                  <p class="blog-excerpt">Learn how to craft a tech resume that gets noticed by hiring managers and passes through automated applicant tracking systems.</p>
+                  <a href="single-blog.html" class="blog-read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Blog Post 3 -->
+            <div class="col-md-6">
+              <div class="blog-card animate-on-scroll">
+                <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=2070" class="blog-card-img" alt="Blog Post">
+                <div class="blog-card-content">
+                  <span class="blog-category">Salary Negotiation</span>
+                  <h3 class="blog-title">Salary Negotiation Strategies: How to Get What You're Worth</h3>
+                  <div class="blog-meta">
+                    <div class="blog-meta-item">
+                      <i class="far fa-calendar"></i>
+                      <span>March 8, 2025</span>
+                    </div>
+                    <div class="blog-meta-item">
+                      <i class="far fa-clock"></i>
+                      <span>9 min read</span>
+                    </div>
+                  </div>
+                  <p class="blog-excerpt">Discover effective negotiation tactics, research methods, and communication strategies to confidently negotiate your salary and benefits package.</p>
+                  <a href="single-blog.html" class="blog-read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Blog Post 4 -->
+            <div class="col-md-6">
+              <div class="blog-card animate-on-scroll">
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070" class="blog-card-img" alt="Blog Post">
+                <div class="blog-card-content">
+                  <span class="blog-category">Industry Trends</span>
+                  <h3 class="blog-title">The Rise of AI in Recruitment: What Job Seekers Need to Know</h3>
+                  <div class="blog-meta">
+                    <div class="blog-meta-item">
+                      <i class="far fa-calendar"></i>
+                      <span>March 5, 2025</span>
+                    </div>
+                    <div class="blog-meta-item">
+                      <i class="far fa-clock"></i>
+                      <span>10 min read</span>
+                    </div>
+                  </div>
+                  <p class="blog-excerpt">Understand how artificial intelligence is transforming the hiring process and learn strategies to optimize your job search for AI-driven recruitment.</p>
+                  <a href="single-blog.html" class="blog-read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Blog Post 5 -->
+            <div class="col-md-6">
+              <div class="blog-card animate-on-scroll">
+                <img src="https://tse1.mm.bing.net/th?id=OIF.pYmSf1aRiK2int%2BHmUcW7Q&o=7&cb=ucfimg2&rm=3&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3" class="blog-card-img" alt="Blog Post">
+                <div class="blog-card-content">
+                  <span class="blog-category">Career Development</span>
+                  <h3 class="blog-title">Upskilling in 2025: The Most In-Demand Skills Across Industries</h3>
+                  <div class="blog-meta">
+                    <div class="blog-meta-item">
+                      <i class="far fa-calendar"></i>
+                      <span>March 1, 2025</span>
+                    </div>
+                    <div class="blog-meta-item">
+                      <i class="far fa-clock"></i>
+                      <span>8 min read</span>
+                    </div>
+                  </div>
+                  <p class="blog-excerpt">Explore the top skills employers are looking for in 2025 and discover resources to develop these competencies for career advancement.</p>
+                  <a href="single-blog.html" class="blog-read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Blog Post 6 -->
+            <div class="col-md-6">
+              <div class="blog-card animate-on-scroll">
+                <img src="https://images.unsplash.com/photo-1552581234-26160f608093?q=80&w=2070" class="blog-card-img" alt="Blog Post">
+                <div class="blog-card-content">
+                  <span class="blog-category">Workplace Culture</span>
+                  <h3 class="blog-title">Building Inclusive Workplaces: Strategies for Diversity and Belonging</h3>
+                  <div class="blog-meta">
+                    <div class="blog-meta-item">
+                      <i class="far fa-calendar"></i>
+                      <span>February 26, 2025</span>
+                    </div>
+                    <div class="blog-meta-item">
+                      <i class="far fa-clock"></i>
+                      <span>7 min read</span>
+                    </div>
+                  </div>
+                  <p class="blog-excerpt">Learn how organizations can create more inclusive environments that foster diversity, equity, and belonging for all employees.</p>
+                  <a href="single-blog.html" class="blog-read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Pagination -->
+          <div class="pagination-container">
+            <nav aria-label="Blog pagination">
+              <ul class="pagination justify-content-center">
+                <li class="page-item disabled">
+                  <a class="page-link" href="#" tabindex="-1">Previous</a>
+                </li>
+                <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                <li class="page-item">
+                  <a class="page-link" href="#">Next</a>
+                </li>
+              </ul>
+            </nav>
+          </div>
+        </div>
+        
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+          <!-- Search Widget -->
+          <div class="sidebar-widget search-widget animate-on-scroll">
+            <h4 class="widget-title">Search Blog</h4>
+            <div class="position-relative">
+              <input type="text" class="search-input" placeholder="Search articles...">
+              <button class="search-button">
+                <i class="fas fa-search"></i>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Categories Widget -->
+          <div class="sidebar-widget animate-on-scroll">
+            <h4 class="widget-title">Categories</h4>
+            <ul class="categories-list">
+              <li>
+                <a href="blog.html?category=career-tips">
+                  Career Tips
+                  <span class="categories-count">12</span>
+                </a>
+              </li>
+              <li>
+                <a href="blog.html?category=interview-tips">
+                  Interview Tips
+                  <span class="categories-count">8</span>
+                </a>
+              </li>
+              <li>
+                <a href="blog.html?category=resume-building">
+                  Resume Building
+                  <span class="categories-count">6</span>
+                </a>
+              </li>
+              <li>
+                <a href="blog.html?category=salary-negotiation">
+                  Salary Negotiation
+                  <span class="categories-count">5</span>
+                </a>
+              </li>
+              <li>
+                <a href="blog.html?category=industry-trends">
+                  Industry Trends
+                  <span class="categories-count">10</span>
+                </a>
+              </li>
+              <li>
+                <a href="blog.html?category=workplace-culture">
+                  Workplace Culture
+                  <span class="categories-count">7</span>
+                </a>
+              </li>
+              <li>
+                <a href="blog.html?category=career-development">
+                  Career Development
+                  <span class="categories-count">9</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+          
+          <!-- Recent Posts Widget -->
+          <div class="sidebar-widget animate-on-scroll">
+            <h4 class="widget-title">Recent Posts</h4>
+            <ul class="recent-posts-list">
+              <li class="recent-post-item">
+                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=2070" class="recent-post-img" alt="Recent Post">
+                <div class="recent-post-content">
+                  <h5><a href="single-blog.html">How to Ace Your Virtual Interview: A Complete Guide</a></h5>
+                  <div class="recent-post-date">March 15, 2025</div>
+                </div>
+              </li>
+              <li class="recent-post-item">
+                <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=2070" class="recent-post-img" alt="Recent Post">
+                <div class="recent-post-content">
+                  <h5><a href="single-blog.html">Creating a Standout Tech Resume in 2025</a></h5>
+                  <div class="recent-post-date">March 12, 2025</div>
+                </div>
+              </li>
+              <li class="recent-post-item">
+                <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=2070" class="recent-post-img" alt="Recent Post">
+                <div class="recent-post-content">
+                  <h5><a href="single-blog.html">Salary Negotiation Strategies: How to Get What You're Worth</a></h5>
+                  <div class="recent-post-date">March 8, 2025</div>
+                </div>
+              </li>
+              <li class="recent-post-item">
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070" class="recent-post-img" alt="Recent Post">
+                <div class="recent-post-content">
+                  <h5><a href="single-blog.html">The Rise of AI in Recruitment: What Job Seekers Need to Know</a></h5>
+                  <div class="recent-post-date">March 5, 2025</div>
+                </div>
+              </li>
+            </ul>
+          </div>
+          
+          <!-- Tags Widget -->
+          <div class="sidebar-widget animate-on-scroll">
+            <h4 class="widget-title">Popular Tags</h4>
+            <div class="tags-widget">
+              <a href="blog.html?tag=remote-work" class="tag">Remote Work</a>
+              <a href="blog.html?tag=career-growth" class="tag">Career Growth</a>
+              <a href="blog.html?tag=interview" class="tag">Interview</a>
+              <a href="blog.html?tag=resume" class="tag">Resume</a>
+              <a href="blog.html?tag=negotiation" class="tag">Negotiation</a>
+              <a href="blog.html?tag=ai" class="tag">AI</a>
+              <a href="blog.html?tag=skills" class="tag">Skills</a>
+              <a href="blog.html?tag=workplace" class="tag">Workplace</a>
+              <a href="blog.html?tag=technology" class="tag">Technology</a>
+              <a href="blog.html?tag=leadership" class="tag">Leadership</a>
+            </div>
+          </div>
+          
+          <!-- Newsletter Widget -->
+          <div id="subscribe" class="sidebar-widget newsletter-widget animate-on-scroll">
+            <h4 class="widget-title">Subscribe to Newsletter</h4>
+            <p>Get the latest career insights and job search tips delivered directly to your inbox.</p>
+            <form class="newsletter-form">
+              <div class="mb-3">
+                <input type="text" class="form-control" placeholder="Your Name">
+              </div>
+              <div class="mb-3">
+                <input type="email" class="form-control" placeholder="Your Email">
+              </div>
+              <button type="submit" class="btn btn-primary">Subscribe Now</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section-blog">
+    <div class="container">
+      <h2 class="cta-title-blog">Want to Contribute to Our Blog?</h2>
+      <p class="mb-4">Share your career insights, industry expertise, or hiring experiences with our community of job seekers and employers.</p>
+      <a href="contact.html" class="btn btn-primary btn-lg px-5">Become a Contributor</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 col-md-6 mb-5">
+          <h5>JobPortal</h5>
+          <p class="mt-3">Connecting talented professionals with top employers worldwide. Find your perfect job match today.</p>
+          <div class="social-icons mt-4">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        
+        <div class="col-lg-2 col-md-6 mb-5">
+          <h5>Quick Links</h5>
+          <ul class="footer-links mt-3">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="find-job.html">Find Job</a></li>
+            <li><a href="employers.html">Employers</a></li>
+            <li><a href="candidates.html">Candidates</a></li>
+            <li><a href="blog.html">Blog</a></li>
+          </ul>
+        </div>
+        
+        <div class="col-lg-3 col-md-6 mb-5">
+          <h5>Resources</h5>
+          <ul class="footer-links mt-3">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+        
+        <div class="col-lg-3 col-md-6 mb-5">
+          <h5>Contact Us</h5>
+          <ul class="footer-links mt-3">
+            <li><i class="fas fa-map-marker-alt me-2"></i> 123 Business Ave, Suite 100</li>
+            <li><i class="fas fa-phone me-2"></i> +1 (555) 123-4567</li>
+            <li><i class="fas fa-envelope me-2"></i> info@jobportal.com</li>
+          </ul>
+          <div class="mt-4">
+            <h6>Subscribe to Newsletter</h6>
+            <div class="input-group mt-2">
+              <input type="email" class="form-control bg-dark border-dark" placeholder="Your email">
+              <button class="btn btn-primary" type="button">Subscribe</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="copyright">
+        <p>&copy; 2025 JobPortal. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Navbar scroll effect (یکسان با صفحات دیگر)
+    const navbar = document.querySelector('.navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Animate on scroll
+    const animateOnScroll = () => {
+      const elements = document.querySelectorAll('.animate-on-scroll');
+      
+      elements.forEach(element => {
+        const elementPosition = element.getBoundingClientRect().top;
+        const screenPosition = window.innerHeight / 1.2;
+        
+        if (elementPosition < screenPosition) {
+          element.classList.add('animated');
+        }
+      });
+    };
+    
+    window.addEventListener('scroll', animateOnScroll);
+    window.addEventListener('load', animateOnScroll);
+
+    // Search functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const searchButton = document.querySelector('.search-button');
+      const searchInput = document.querySelector('.search-input');
+      
+      searchButton.addEventListener('click', function(e) {
+        e.preventDefault();
+        const searchTerm = searchInput.value.trim();
+        if (searchTerm) {
+          showToast(`Searching for: "${searchTerm}"`);
+          // In a real application, this would trigger a search
+          // window.location.href = `blog.html?search=${encodeURIComponent(searchTerm)}`;
+        }
+      });
+      
+      searchInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          searchButton.click();
+        }
+      });
+      
+      // Newsletter subscription
+      const newsletterForm = document.querySelector('.newsletter-form');
+      newsletterForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const nameInput = this.querySelector('input[type="text"]');
+        const emailInput = this.querySelector('input[type="email"]');
+        
+        if (emailInput.value.trim()) {
+          showToast(`Thank you for subscribing to our newsletter!`);
+          nameInput.value = '';
+          emailInput.value = '';
+        }
+      });
+      
+      // Blog card click tracking
+      const blogCards = document.querySelectorAll('.blog-card');
+      blogCards.forEach(card => {
+        card.addEventListener('click', function() {
+          const title = this.querySelector('.blog-title').textContent;
+          // In a real application, this would track analytics
+          console.log(`Blog post clicked: ${title}`);
+        });
+      });
+    });
+    
+    // Toast notification function
+    function showToast(message) {
+      // Create toast element
+      const toast = document.createElement('div');
+      toast.className = 'toast-notification';
+      toast.innerHTML = `
+        <div class="toast-content">
+          <i class="fas fa-check-circle me-2"></i>
+          <span>${message}</span>
+        </div>
+      `;
+      
+      // Add styles
+      toast.style.position = 'fixed';
+      toast.style.bottom = '20px';
+      toast.style.right = '20px';
+      toast.style.backgroundColor = 'var(--primary-color)';
+      toast.style.color = 'white';
+      toast.style.padding = '15px 20px';
+      toast.style.borderRadius = 'var(--border-radius)';
+      toast.style.boxShadow = 'var(--box-shadow)';
+      toast.style.zIndex = '9999';
+      toast.style.transition = 'all 0.3s ease';
+      toast.style.transform = 'translateY(100px)';
+      toast.style.opacity = '0';
+      
+      // Add to body
+      document.body.appendChild(toast);
+      
+      // Animate in
+      setTimeout(() => {
+        toast.style.transform = 'translateY(0)';
+        toast.style.opacity = '1';
+      }, 10);
+      
+      // Remove after 3 seconds
+      setTimeout(() => {
+        toast.style.transform = 'translateY(100px)';
+        toast.style.opacity = '0';
+        setTimeout(() => {
+          document.body.removeChild(toast);
+        }, 300);
+      }, 3000);
+    }
+    
+    // Dropdown hover effect (یکسان با صفحات دیگر)
+    const dropdowns = document.querySelectorAll('.dropdown');
+    dropdowns.forEach(dropdown => {
+      dropdown.addEventListener('mouseenter', () => {
+        dropdown.querySelector('.dropdown-toggle').classList.add('show');
+        dropdown.querySelector('.dropdown-menu').classList.add('show');
+      });
+      
+      dropdown.addEventListener('mouseleave', () => {
+        dropdown.querySelector('.dropdown-toggle').classList.remove('show');
+        dropdown.querySelector('.dropdown-menu').classList.remove('show');
+      });
+    });
+  </script>
+</body>
+</html>
